@@ -723,4 +723,188 @@ const ROUNDS = `2026-08-22 ARS-COV,HUL-MUN,EVE-CRY,IPS-SUN,NFO-LEE,BRE-TOT,BHA-A
 2027-05-30 ARS-BHA,AVL-TOT,CHE-BRE,COV-NFO,CRY-LEE,HUL-NEW,IPS-EVE,LIV-BOU,MUN-FUL,SUN-MCI`
   .split("\n").map(l => ({ d: l.slice(0, 10), m: l.slice(11).split(",").map(x => x.split("-")) }));
 
+/* ===== 컵 대회 자료 시작 ===== */
+/* 해외 구단: 약자|이름|짧은 이름|나라|전력|유니폼|보조 유니폼|포메이션|공격 방식|압박. 전력은 게임용으로 매긴 값 */
+const WORLD = `RMA|레알 마드리드|레알|ES|89|#fafafa|#2b2f77|4-3-3|counter|0
+BAR|바르셀로나|바르사|ES|88|#a3123f|#f2d34a|4-2-3-1|poss|1
+PSG|파리 생제르맹|파리|FR|89|#1b2f5b|#f5f5f5|4-3-3|poss|1
+COM|코모|코모|IT|80|#2a5ea8|#f5f5f5|4-2-3-1|poss|1
+BET|레알 베티스|베티스|ES|80|#1f8a4c|#22242a|4-2-3-1|wing|0
+DOR|보루시아 도르트문트|도르트문트|DE|83|#f7d417|#23252b|3-4-2-1|wing|1
+SCP|스포르팅 CP|스포르팅|PT|81|#1a7a4a|#f0e24a|3-4-2-1|wing|1
+GAL|갈라타사라이|갈라타사라이|TR|80|#c0392b|#f5f5f5|4-2-3-1|wing|1
+INT|인터 밀란|인터|IT|86|#1c4fa0|#f5f5f5|3-5-2|counter|0
+POR|FC 포르투|포르투|PT|79|#2360b0|#f08a24|4-3-3|wing|1
+BRU|클뤼프 브뤼허|브뤼허|BE|76|#2a62ad|#f5f5f5|4-3-3|wing|0
+VIL|비야레알|비야레알|ES|81|#f4e04d|#1d2a4d|4-4-2|counter|0
+FEN|페네르바흐체|페네르바흐체|TR|79|#1f2f63|#f3dc3c|4-2-3-1|wing|0
+BAY|바이에른 뮌헨|바이에른|DE|88|#cf1f2e|#f5f5f5|4-2-3-1|poss|1
+ATM|아틀레티코 마드리드|아틀레티코|ES|84|#c8312f|#1c2b52|4-4-2|counter|0
+SHK|샤흐타르 도네츠크|샤흐타르|UA|74|#ef7d1a|#22242a|4-3-3|poss|0
+LSK|LASK|LASK|AT|71|#22242a|#f5f5f5|3-4-2-1|counter|1
+STU|슈투트가르트|슈투트가르트|DE|80|#f7f7f7|#c62430|4-2-3-1|poss|1
+VIK|바이킹|바이킹|NO|70|#1b2c57|#f5f5f5|4-3-3|counter|0
+NAP|나폴리|나폴리|IT|83|#3f9fdc|#f5f5f5|4-3-3|bal|0
+RBL|RB 라이프치히|라이프치히|DE|81|#f7f7f7|#1f2c54|4-3-3|counter|1
+LIL|릴|릴|FR|78|#c2202f|#f5f5f5|4-2-3-1|bal|0
+BOD|보되/글림트|보되|NO|75|#f5df3a|#22242a|4-3-3|counter|1
+ROM|AS 로마|로마|IT|82|#8c1c34|#f5f5f5|3-4-2-1|bal|1
+LEN|RC 랑스|랑스|FR|78|#c92b2f|#f2d13c|3-4-2-1|counter|1
+PSV|PSV 에인트호번|PSV|NL|77|#d3222f|#22242a|4-3-3|poss|1
+SLP|슬라비아 프라하|슬라비아|CZ|74|#c9252f|#f5f5f5|3-4-2-1|wing|1
+AEK|AEK 아테네|AEK|GR|73|#f3cf2f|#22242a|4-3-1-2|counter|1
+FEY|페예노르트|페예노르트|NL|76|#cf2230|#22242a|4-3-3|poss|1
+SAB|사바흐|사바흐|AZ|66|#2f6ab8|#f5f5f5|4-2-3-1|counter|-1
+SLB|슬로반 브라티슬라바|브라티슬라바|SK|67|#5fb1e0|#22242a|4-3-3|counter|-1
+JUV|유벤투스|유벤투스|IT|83|#f5f5f5|#22242a|3-4-2-1|bal|1
+B04|바이어 레버쿠젠|레버쿠젠|DE|82|#d3242f|#22242a|3-4-2-1|poss|1
+BEN|벤피카|벤피카|PT|81|#d1242e|#f5f5f5|4-2-3-1|wing|1
+FER|페렌츠바로시|페렌츠바로시|HU|73|#1e8a4f|#f5f5f5|3-5-2|counter|0
+NEC|NEC 네이메헌|네이메헌|NL|73|#c3272f|#1f6a3f|3-4-2-1|poss|1
+USG|위니옹 생질루아즈|위니옹|BE|75|#f3d43c|#24478f|3-5-2|counter|1
+AZA|AZ 알크마르|알크마르|NL|75|#cf2430|#f5f5f5|4-3-3|poss|1
+OLY|올림피아코스|올림피아코스|GR|76|#c9232e|#f5f5f5|4-2-3-1|counter|1
+HOF|호펜하임|호펜하임|DE|79|#2464ad|#f5f5f5|4-4-2|counter|1
+BJK|베식타시|베식타시|TR|76|#22242a|#f5f5f5|4-2-3-1|wing|0
+SAL|레드불 잘츠부르크|잘츠부르크|AT|74|#f7f7f7|#b8232f|4-3-1-2|counter|1
+MIL|AC 밀란|밀란|IT|83|#b8202e|#f5f5f5|3-5-2|counter|0
+AND|안데를레흐트|안데를레흐트|BE|73|#5b2d86|#f5f5f5|4-3-3|poss|0
+PLZ|빅토리아 플젠|플젠|CZ|72|#c42a35|#24478f|4-2-3-1|counter|0
+REN|스타드 렌|렌|FR|78|#c8262f|#f5f5f5|3-4-2-1|counter|1
+LYO|올랭피크 리옹|리옹|FR|78|#f7f7f7|#1f2f63|4-2-3-1|poss|1
+CEL|셀틱|셀틱|SC|74|#1b8a4b|#f3df4a|4-3-3|poss|1
+RSO|레알 소시에다드|소시에다드|ES|79|#2c68b5|#22242a|4-3-3|poss|1
+LEV|레프스키 소피아|레프스키|BG|68|#2a5cab|#f3d43c|4-2-3-1|counter|0
+DZG|디나모 자그레브|자그레브|HR|73|#2457a6|#f5f5f5|4-2-3-1|bal|0
+OMA|올랭피크 마르세유|마르세유|FR|80|#f7f7f7|#3aa0d8|4-2-3-1|poss|1
+TOR|토렌스|토렌스|PT|66|#1f4f9a|#c9303a|4-3-3|counter|-1
+CJE|첼레|첼레|SI|68|#f3d43c|#24478f|4-3-3|poss|0
+OMO|오모니아|오모니아|CY|67|#1f8a4f|#f5f5f5|4-2-3-1|counter|0
+OFI|OFI 크레타|OFI|GR|67|#22242a|#f5f5f5|4-2-3-1|counter|-1
+JAG|야기엘로니아|야기엘로니아|PL|70|#f3d43c|#c9303a|4-2-3-1|poss|0
+SPP|스파르타 프라하|스파르타|CZ|72|#8d1c30|#f3d43c|3-4-2-1|counter|1
+HBS|하포엘 베르셰바|베르셰바|IL|68|#c9252f|#f5f5f5|4-2-3-1|counter|0
+STG|슈투름 그라츠|그라츠|AT|71|#22242a|#f5f5f5|4-3-1-2|counter|1
+LIO|릴레스트룀|릴레스트룀|NO|68|#f3d43c|#22242a|4-3-3|counter|0
+CLT|셀타 비고|셀타|ES|78|#8fc6e8|#8a2340|3-4-2-1|poss|1
+ARA|아라라트 아르메니아|아라라트|AM|62|#f5f5f5|#b8232f|4-3-3|counter|-1
+LPO|레흐 포즈난|포즈난|PL|71|#2457a6|#f5f5f5|4-2-3-1|wing|1
+MON|AS 모나코|모나코|FR|80|#d0242f|#f5f5f5|4-2-3-1|counter|1
+SCF|프라이부르크|프라이부르크|DE|79|#c9252f|#f5f5f5|4-2-3-1|bal|0
+ATA|아탈란타|아탈란타|IT|81|#1f4c94|#f5f5f5|3-4-2-1|wing|1
+LUG|루가노|루가노|CH|70|#22242a|#f5f5f5|4-2-3-1|poss|0
+STV|신트트라위던|신트트라위던|BE|71|#f3d43c|#24478f|4-2-3-1|poss|1
+TRA|트라브존스포르|트라브존|TR|75|#7a1f3d|#4aa3d8|4-2-3-1|counter|0
+TWE|트벤테|트벤테|NL|75|#c9252f|#f5f5f5|4-2-3-1|wing|1
+NOR|노르셸란|노르셸란|DK|71|#d8322f|#f3d43c|4-3-3|poss|1
+COP|FC 코펜하겐|코펜하겐|DK|74|#f7f7f7|#2457a6|4-3-3|bal|0
+CZV|츠르베나 즈베즈다|즈베즈다|RS|74|#c9252f|#f5f5f5|4-2-3-1|counter|1
+GNT|헨트|헨트|BE|73|#2a5cab|#f5f5f5|3-4-2-1|counter|1
+PAO|파나티나이코스|파나티나이코스|GR|74|#1b7f45|#f5f5f5|4-3-3|bal|0
+BRA|브라가|브라가|PT|78|#c9252f|#f5f5f5|3-4-2-1|poss|0
+CRA|우니베르시타테아 크라이오바|크라이오바|RO|68|#2a5cab|#f5f5f5|3-5-2|counter|0
+BRN|브란|브란|NO|70|#c9303a|#f5f5f5|4-3-3|poss|1
+AJA|아약스|아약스|NL|77|#f5f5f5|#c9252f|4-3-3|poss|0
+AGF|AGF 오르후스|오르후스|DK|71|#f7f7f7|#24478f|3-4-2-1|counter|0
+FCM|미트윌란|미트윌란|DK|74|#22242a|#c9303a|4-3-1-2|wing|0
+JAB|야블로네츠|야블로네츠|CZ|69|#2f8a4b|#f5f5f5|3-4-2-1|counter|0
+EGN|에그나티아|에그나티아|AL|61|#2a5cab|#f3d43c|4-2-3-1|counter|-1
+CSK|CSKA 소피아|CSKA|BG|68|#c9252f|#f5f5f5|4-3-3|wing|0
+GET|헤타페|헤타페|ES|76|#2457a6|#c9303a|5-4-1|counter|0
+HEA|하트 오브 미들로디언|하츠|SC|71|#7a1f3d|#f5f5f5|4-4-2|counter|1
+MJA|미엘뷔|미엘뷔|SE|68|#f3d43c|#22242a|3-4-2-1|counter|0
+HAJ|하이두크 스플리트|하이두크|HR|69|#f7f7f7|#2457a6|4-3-3|counter|0
+RIG|리가 FC|리가|LV|62|#24478f|#f5f5f5|4-2-3-1|counter|0
+KAI|카이라트|카이라트|KZ|65|#f3d43c|#22242a|4-2-3-1|counter|-1
+IBE|이베리아 1999|이베리아|GE|61|#f5f5f5|#b8232f|4-3-3|poss|-1
+IEC|인테르 데스칼데스|데스칼데스|AD|54|#2a5cab|#f3d43c|4-4-2|counter|-1
+BOR|보라츠 바냐루카|보라츠|BA|62|#c9252f|#24478f|4-2-3-1|counter|-1
+LRI|링컨 레드 임프스|레드 임프스|GI|57|#c9252f|#f5f5f5|4-4-2|counter|-1
+THU|FC 툰|툰|CH|69|#c9252f|#f5f5f5|4-4-2|counter|1
+KAU|카우노 잘기리스|잘기리스|LT|62|#1f8a4f|#f5f5f5|4-3-3|counter|-1
+PAF|파포스|파포스|CY|71|#24478f|#f5f5f5|4-2-3-1|counter|0
+KUP|쿠오피온 팔로세우라|KuPS|FI|62|#f3d43c|#22242a|4-3-3|counter|-1
+ATH|아틀레틱 빌바오|빌바오|ES|80|#c9252f|#22242a|4-2-3-1|wing|1
+SGE|아인트라흐트 프랑크푸르트|프랑크푸르트|DE|79|#22242a|#f5f5f5|4-2-3-1|counter|1
+FIO|피오렌티나|피오렌티나|IT|78|#5b2d86|#f5f5f5|3-5-2|bal|0
+LAZ|라치오|라치오|IT|79|#8fcdf0|#f3d43c|4-3-3|counter|0
+BOL|볼로냐|볼로냐|IT|79|#a3202f|#1f2f63|4-2-3-1|poss|1
+SEV|세비야|세비야|ES|77|#f7f7f7|#c9252f|4-2-3-1|wing|0
+RAN|레인저스|레인저스|SC|73|#2457a6|#f5f5f5|4-3-3|wing|0
+NIC|OGC 니스|니스|FR|76|#c9252f|#22242a|3-4-2-1|counter|0`;
+/* 잉글랜드 하부 리그 구단: 약자|이름|짧은 이름|전력|유니폼|보조 유니폼 */
+const LOWER = `WRE|렉섬|렉섬|69|#c9252f|#f5f5f5
+WAT|왓퍼드|왓퍼드|69|#f3d43c|#22242a
+GRI|그림즈비 타운|그림즈비|60|#f5f5f5|#22242a
+REA|레딩|레딩|63|#2457a6|#f5f5f5
+SHU|셰필드 유나이티드|셰필드U|70|#c9252f|#22242a
+LIN|링컨 시티|링컨|65|#c9303a|#f5f5f5
+PNE|프레스턴 노스 엔드|프레스턴|68|#f7f7f7|#1f2f63
+BRC|브리스틀 시티|브리스틀|69|#c9252f|#f5f5f5
+LUT|루턴 타운|루턴|65|#ef7d1a|#1f2f63
+POM|포츠머스|포츠머스|67|#2457a6|#f5f5f5
+SOU|사우샘프턴|사우샘프턴|71|#c9252f|#f3d43c
+MLW|밀월|밀월|69|#1f2f63|#f5f5f5
+LEY|레이턴 오리엔트|오리엔트|64|#c9252f|#f5f5f5
+CHF|체스터필드|체스터필드|60|#2457a6|#f5f5f5
+SHR|슈루즈버리 타운|슈루즈버리|59|#2a5cab|#f3b23c
+BIR|버밍엄 시티|버밍엄|70|#2457a6|#f5f5f5
+LEI|레스터 시티|레스터|68|#24478f|#f5f5f5
+WIG|위건 애슬레틱|위건|63|#2a5cab|#f5f5f5
+BLB|블랙번 로버스|블랙번|68|#2457a6|#c9303a
+NWC|노리치 시티|노리치|70|#f3e03c|#1f8a4f
+DER|더비 카운티|더비|69|#f7f7f7|#22242a
+BNT|바넷|바넷|58|#f08a24|#22242a
+YOR|요크 시티|요크|57|#c9252f|#24478f
+BRW|배로|배로|55|#2457a6|#f5f5f5
+BPL|블랙풀|블랙풀|63|#ef7d1a|#f5f5f5
+QPR|퀸스 파크 레인저스|QPR|68|#2a62ad|#c9303a
+MNS|맨스필드 타운|맨스필드|62|#f3c93c|#24478f
+EXE|엑서터 시티|엑서터|61|#c9252f|#22242a
+NPC|뉴포트 카운티|뉴포트|57|#f0a52a|#22242a
+SWA|스완지 시티|스완지|70|#f7f7f7|#22242a
+BFD|브래드퍼드 시티|브래드퍼드|64|#8a2340|#f0b33f
+MKD|MK 돈스|MK 돈스|63|#f7f7f7|#22242a
+CAR|카디프 시티|카디프|67|#2457a6|#f5f5f5
+CHA|찰턴 애슬레틱|찰턴|68|#c9252f|#f5f5f5
+ROT|로더럼 유나이티드|로더럼|62|#c9303a|#f5f5f5
+CRE|크루 알렉산드라|크루|60|#c9252f|#f5f5f5
+NOT|노츠 카운티|노츠|62|#22242a|#f5f5f5
+WBA|웨스트 브로미치 앨비언|웨스트브롬|69|#1f2f63|#f5f5f5
+STK|스토크 시티|스토크|69|#c9252f|#1f2f63
+BTN|볼턴 원더러스|볼턴|66|#f7f7f7|#1f2f63
+BUR|번리|번리|69|#7a1f3d|#f3d43c
+SHW|셰필드 웬즈데이|셰필드W|65|#2457a6|#f3d43c
+FLE|플리트우드 타운|플리트우드|59|#c9252f|#f5f5f5
+CBU|케임브리지 유나이티드|케임브리지|62|#f0a52a|#22242a
+STP|스톡포트 카운티|스톡포트|65|#2457a6|#f5f5f5
+OXF|옥스퍼드 유나이티드|옥스퍼드|66|#f3d43c|#1f2f63
+PET|피터버러 유나이티드|피터버러|63|#2457a6|#f5f5f5
+PLY|플리머스 아가일|플리머스|63|#1f6a3f|#f5f5f5
+HUD|허더즈필드 타운|허더즈필드|65|#4a90d8|#22242a
+BNS|반즐리|반즐리|63|#c9252f|#f5f5f5`;
+/* 이번 시즌 실제 자료 (2026년 12월 26일 기준). @가 붙은 약자는 위 두 목록의 구단 */
+const REAL_FA3 = `BRE-HUL SUN-MID IPS-BOU NFO-LIV @WRE-@WAT LEE-CRY @GRI-@REA @SHU-@LIN WOL-EVE @PNE-WHU AVL-@BRC @LUT-@POM @SOU-@MLW @LEY-@CHF @SHR-@BIR @LEI-@WIG @BLB-NEW @NWC-@DER @BNT-@YOR COV-@BRW @BPL-@QPR @MNS-TOT @EXE-MCI @NPC-@SWA @BFD-ARS FUL-BHA @MKD-@CAR @CHA-@ROT @CRE-@NOT CHE-MUN @WBA-@STK @BTN-@BUR`;                                    // FA컵 3라운드 대진
+const REAL_LC = { SF: "EVE-MCI LIV-CRY" };                        // 리그컵 4강 대진 (왼쪽이 1차전 홈)
+const REAL_EU = {                                                 // 참가 팀과 6라운드까지의 승 무 패 득 실
+  CL: `@RMA 6 0 0 22 10|@BAR 5 0 1 20 8|@PSG 4 2 0 23 8|@COM 4 1 1 20 6|@BET 4 1 1 10 6|@DOR 4 1 1 10 7|LIV 4 0 2 18 12|@SCP 3 2 1 10 6|ARS 3 2 1 11 8|AVL 3 1 2 13 8|MCI 3 1 2 15 11|@GAL 3 1 2 12 12|@INT 3 0 3 11 8|@POR 3 0 3 9 8|@BRU 3 0 3 12 12|@VIL 3 0 3 13 16|@FEN 2 3 1 9 13|@BAY 2 2 2 16 12|@ATM 2 2 2 7 6|MUN 2 2 2 11 11|@SHK 2 1 3 7 5|@LSK 2 1 3 12 12|@STU 2 1 3 7 7|@VIK 2 1 3 12 14|@NAP 2 1 3 10 14|@RBL 2 1 3 9 13|@LIL 2 1 3 7 11|@BOD 2 1 3 5 13|@ROM 1 3 2 12 10|@LEN 2 0 4 9 19|@PSV 1 2 3 5 10|@SLP 1 1 4 10 13|@AEK 1 1 4 8 15|@FEY 1 0 5 6 15|@SAB 1 0 5 7 18|@SLB 0 0 6 1 22`,
+  EL: `@JUV 5 1 0 20 6|@B04 5 0 1 14 1|@BEN 5 0 1 19 8|BOU 5 0 1 15 6|@FER 4 1 1 12 5|@NEC 4 1 1 14 12|@USG 3 3 0 14 6|@AZA 4 0 2 12 6|@OLY 3 2 1 7 6|@HOF 3 1 2 13 8|@BJK 3 1 2 13 13|@SAL 3 1 2 6 8|CRY 2 3 1 13 9|@MIL 3 0 3 11 9|@AND 3 0 3 10 8|@PLZ 3 0 3 10 9|@REN 2 3 1 7 7|@LYO 2 3 1 8 9|@CEL 3 0 3 11 14|@RSO 2 2 2 13 8|@LEV 2 2 2 7 7|SUN 2 2 2 5 8|@DZG 2 1 3 6 8|@OMA 2 1 3 4 7|@TOR 2 0 4 10 14|@CJE 1 3 2 6 10|@OMO 2 0 4 9 14|@OFI 2 0 4 7 13|@JAG 1 2 3 7 10|@SPP 1 2 3 8 11|@CLT 1 1 4 6 10|@STG 1 1 4 4 11|@HBS 0 3 3 5 10|@LPO 1 0 5 5 14|@LIO 0 1 5 5 14|@ARA 0 1 5 4 21`,
+  CO: `@MON 5 1 0 18 5|@SCF 5 0 1 11 7|@ATA 4 1 1 17 7|@LUG 4 1 1 14 7|@STV 4 1 1 8 3|BHA 3 3 0 12 3|@TRA 4 0 2 11 6|@TWE 4 0 2 10 5|@NOR 3 2 1 15 8|@COP 3 2 1 11 6|@CZV 3 2 1 10 8|@GNT 3 2 1 7 5|@PAO 3 1 2 13 9|@BRA 3 1 2 10 6|@CRA 3 1 2 9 9|@BRN 3 1 2 9 9|@AJA 3 0 3 14 7|@AGF 2 3 1 6 3|@FCM 2 2 2 8 8|@JAB 2 2 2 6 6|@EGN 2 2 2 9 10|@CSK 2 1 3 10 9|@GET 2 1 3 9 10|@HEA 2 1 3 7 9|@MJA 2 1 3 5 7|@HAJ 2 1 3 3 8|@RIG 1 3 2 10 11|@KAI 1 2 3 4 11|@IBE 1 1 4 3 7|@IEC 1 1 4 5 10|@BOR 1 1 4 6 12|@LRI 1 1 4 5 13|@THU 1 0 5 5 14|@KAU 1 0 5 5 19|@PAF 0 1 5 5 17|@KUP 0 1 5 4 20`
+};
+const REAL_EUFIX = {                                              // 잉글랜드 팀의 라운드별 상대 (H 홈, A 원정)
+  CL: `ARS @NAP.A @LIL.H @BAY.A @SLP.A @DOR.H @RMA.H @BET.A @SAB.H
+LIV @ATM.H @LSK.A @VIL.H @FEN.A @BRU.A @POR.H @INT.A @LEN.H
+MCI @POR.A @PSG.H @AEK.H @RBL.A @NAP.H @BAR.A @LEN.A @SCP.H
+AVL @BRU.A @FEN.H @VIK.H @BAR.A @GAL.A @PSG.H @DOR.H @SLP.A
+MUN @SAB.H @ATM.A @COM.A @ROM.H @SCP.A @RBL.H @BAY.H @VIL.A`,
+  EL: `BOU @RSO.A @STG.H @MIL.H @SPP.A @CLT.A @PLZ.H @LIO.A @HBS.H
+CRY @LPO.H @LYO.A @BJK.A @HOF.H @RSO.H @JAG.A @SPP.H @SAL.A
+SUN @AZA.H @TOR.A @LPO.A @DZG.H @JAG.H @MIL.A @AND.A @LEV.H`,
+  CO: `BHA @KAU.H @JAB.A @GET.A @CRA.H @MON.H @PAO.A`
+};
+const REAL_MD78 = {                                               // 7·8라운드 전체 대진
+  CL: [`@BOD-@ATM @GAL-@FEY @AEK-@ROM AVL-@DOR @INT-LIV @POR-@SLP @LIL-@SLB @RMA-@LSK @STU-@BRU @FEN-@VIL @SAB-@NAP @COM-@PSG MUN-@BAY @RBL-@SHK @LEN-MCI @BET-ARS @SCP-@BAR @VIK-@PSV`, `ARS-@SAB @ROM-@LIL @ATM-@FEN @DOR-@AEK @BRU-@BOD @BAY-@BET @BAR-@COM @SHK-@RMA @FEY-@RBL @LSK-@POR LIV-@LEN MCI-@SCP @PSG-@GAL @PSV-@STU @SLP-AVL @NAP-@VIK @VIL-MUN @SLB-@INT`],
+  EL: [`@BJK-@USG @ARA-@CJE @FER-@JUV @JAG-@LYO @LIO-BOU @NEC-@BEN @OLY-@HOF @RSO-@PLZ @STG-@OFI @AZA-@DZG @B04-@SAL @CEL-@OMA CRY-@SPP @HBS-@CLT @LPO-@TOR @LEV-@MIL @AND-SUN @REN-@OMO`, `@MIL-@ARA @SPP-@REN BOU-@HBS @SAL-CRY @PLZ-@JAG @DZG-@STG @JUV-@RSO @CJE-@NEC @OFI-@LPO @OMA-@AND @LYO-@B04 @OMO-@BJK @USG-@CEL @CLT-@LIO @TOR-@OLY @BEN-@AZA SUN-@LEV @HOF-@FER`]
+};
+/* ===== 컵 대회 자료 끝 ===== */
 if (typeof module !== "undefined") module.exports = { DATA_VER, CLUBS, REAL_TABLE, REAL_GOALS, REAL_ASSISTS, SQUADS, ROUNDS };
