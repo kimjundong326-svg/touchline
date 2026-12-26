@@ -907,4 +907,336 @@ const REAL_MD78 = {                                               // 7·8라운�
   EL: [`@BJK-@USG @ARA-@CJE @FER-@JUV @JAG-@LYO @LIO-BOU @NEC-@BEN @OLY-@HOF @RSO-@PLZ @STG-@OFI @AZA-@DZG @B04-@SAL @CEL-@OMA CRY-@SPP @HBS-@CLT @LPO-@TOR @LEV-@MIL @AND-SUN @REN-@OMO`, `@MIL-@ARA @SPP-@REN BOU-@HBS @SAL-CRY @PLZ-@JAG @DZG-@STG @JUV-@RSO @CJE-@NEC @OFI-@LPO @OMA-@AND @LYO-@B04 @OMO-@BJK @USG-@CEL @CLT-@LIO @TOR-@OLY @BEN-@AZA SUN-@LEV @HOF-@FER`]
 };
 /* ===== 컵 대회 자료 끝 ===== */
+/* ===== 해외 팀 실제 선수 시작 ===== */
+/* 형식은 위 SQUADS와 같음: 등번호|한글 이름|영문 이름|포지션|능력치|특징|생년월일. 여기에 없는 해외 팀은 등번호 선수로 자동 생성 */
+const XSQ = {
+RMA:`1|쿠르투아|Thibaut Courtois|GK|90||1992-05-11
+13|루닌|Andriy Lunin|GK|81||1999-02-11
+12|알렉산더아널드|Trent Alexander-Arnold|RB|86|VF|1998-10-07
+24|둠프리스|Denzel Dumfries|RB|85|PHE|1996-04-18
+3|밀리탕|Éder Militão|CB|86|PH|1998-01-18
+4|하위선|Dean Huijsen|CB|86|V|2005-04-14
+16|코나테|Ibrahima Konaté|CB|87|PT|1999-05-25
+22|뤼디거|Antonio Rüdiger|CB|84|TH|1993-03-03
+2|아센시오|Raúl Asencio|CB|79|T|2003-02-13
+17|쿠쿠레야|Marc Cucurella|LB|87|TE|1998-07-22
+18|카레라스|Álvaro Carreras|LB|83|P|2003-03-23
+23|멘디|Ferland Mendy|LB|80|PT|1995-06-08
+14|추아메니|Aurélien Tchouaméni|DM|88|TH|2000-01-27
+6|카마빙가|Eduardo Camavinga|CM/DM|85|E|2002-11-10
+8|발베르데|Federico Valverde|CM/RB|90|EPL|1998-07-22
+20|베르나르두 실바|Bernardo Silva|CM/RW|86|VDE|1994-08-10
+5|벨링엄|Jude Bellingham|AM/CM|91|SE|2003-06-29
+15|귈레르|Arda Güler|AM/CM/RW|87|VF|2005-02-25
+27|피타르치|Thiago Pitarch|CM|75||2007-08-03
+7|비니시우스|Vinícius Júnior|LW|91|PD|2000-07-12
+11|호드리구|Rodrygo|RW/LW|85|PD|2001-01-09
+21|브라힘 디아스|Brahim Díaz|RW/AM|83|D|1999-08-03
+25|디오망데|Yan Diomande|RW/LW|85|PD|2006-11-14
+10|음바페|Kylian Mbappé|ST/LW|93|PSK|1998-12-20
+9|엔드릭|Endrick|ST|82|S|2006-07-21
+19|에스피|Carlos Espí|ST|79|H|2005-07-24`,
+BAR:`1|주안 가르시아|Joan Garcia|GK|88||2001-05-04
+13|슈체스니|Wojciech Szczęsny|GK|80||1990-04-18
+25|리바코비치|Dominik Livaković|GK|79||1995-01-09
+2|칸셀루|João Cancelo|RB/LB|85|VD|1994-05-27
+23|쿤데|Jules Koundé|RB/CB|86|T|1998-11-12
+12|에스파르트|Xavi Espart|RB|76||2007-05-01
+5|쿠바르시|Pau Cubarsí|CB|88|VT|2007-01-22
+24|에리크 가르시아|Eric García|CB/DM/RB|84|V|2001-01-09
+15|크리스텐센|Andreas Christensen|CB|82||1996-04-10
+18|제라르 마르틴|Gerard Martín|CB/LB|81||2002-02-26
+41|캄포스|Àlex Campos|CB|69||2008-03-01
+3|발데|Alejandro Balde|LB|84|P|2003-10-18
+16|로드리|Rodri|DM|90|VTL|1996-06-22
+22|베르날|Marc Bernal|DM/CM|80|V|2007-05-26
+21|더용|Frenkie de Jong|CM/DM|87|VD|1997-05-12
+8|페드리|Pedri|CM/AM|91|V|2002-11-25
+6|가비|Gavi|CM/AM|82|E|2004-08-05
+4|파리냐스|Brian Fariñas|CM|73||2006-05-01
+7|페르민|Fermín López|AM/LW|87|SE|2003-05-11
+20|올모|Dani Olmo|AM/LW|86|SD|1998-05-07
+10|야말|Lamine Yamal|RW|93|DV|2007-07-13
+11|하피냐|Raphinha|LW/RW|91|SFE|1996-12-14
+17|고든|Anthony Gordon|LW|85|PEK|2001-02-24
+14|아데예미|Karim Adeyemi|LW/RW/ST|83|P|2002-01-18
+9|제주스|Gabriel Jesus|ST|83|D|1997-04-03
+19|바르드지|Roony Bardghji|RW|78||2005-11-15
+29|압델카림|Hamza Abdelkarim|ST|71||2008-01-01`,
+PSG:`39|사포노프|Matvey Safonov|GK|85||1999-02-25
+30|슈발리에|Lucas Chevalier|GK|84||2001-11-06
+16|롱고니|Alessandro Longoni|GK|67||2008-01-31
+2|하키미|Achraf Hakimi|RB|91|PE|1998-11-04
+5|마르키뉴스|Marquinhos|CB|87|VL|1994-05-14
+51|파초|Willian Pacho|CB|88|TP|2001-10-16
+6|자바르니|Illia Zabarnyi|CB|82|T|2002-09-01
+4|베라우두|Lucas Beraldo|CB/DM/LB|80|V|2003-11-24
+21|뤼카 에르난데스|Lucas Hernandez|LB/CB|82|T|1996-02-14
+25|누누 멘데스|Nuno Mendes|LB|91|PT|2002-06-19
+12|디뉴|Lucas Digne|LB|79|F|1993-07-20
+17|비티냐|Vitinha|DM/CM|92|V|2000-02-13
+87|주앙 네베스|João Neves|CM|89|ET|2004-09-27
+33|자이르에메리|Warren Zaïre-Emery|CM/RB|86|E|2006-03-08
+8|파비안 루이스|Fabián Ruiz|CM|86|V|1996-04-04
+24|마율루|Senny Mayulu|CM/AM|81||2006-05-17
+27|드로|Dro Fernández|AM/CM|77|D|2008-01-12
+7|크바라츠헬리아|Khvicha Kvaratskhelia|LW|91|DS|2001-02-12
+22|고츠|Mika Godts|LW|82|D|2005-06-07
+47|은잔투|Quentin Ndjantou|LW/AM|73||2007-07-23
+14|두에|Désiré Doué|RW/LW|89|D|2005-06-03
+11|아클리우슈|Maghnes Akliouche|RW/AM|83|V|2002-02-25
+10|뎀벨레|Ousmane Dembélé|ST/RW|91|PDK|1997-05-15
+9|페란 토레스|Ferran Torres|ST/LW|83|S|2000-02-29`,
+BAY:`40|우르비히|Jonas Urbig|GK|83||2003-08-08
+1|노이어|Manuel Neuer|GK|82|L|1986-03-27
+26|울라이히|Sven Ulreich|GK|73||1988-08-03
+44|스타니시치|Josip Stanišić|RB/CB|84|T|2000-04-02
+27|라이머|Konrad Laimer|RB/CM|86|ET|1997-05-27
+23|보에|Sacha Boey|RB|78|P|2000-09-13
+2|우파메카노|Dayot Upamecano|CB|88|PT|1998-10-27
+4|요나탄 타|Jonathan Tah|CB|86|H|1996-02-11
+3|김민재|Kim Min-jae|CB|85|PT|1996-11-15
+21|이토|Hiroki Itō|CB/LB|80||1999-05-12
+19|데이비스|Alphonso Davies|LB|85|P|2000-11-02
+11|나타니엘 브라운|Nathaniel Brown|LB|84|P|2003-06-16
+6|키미히|Joshua Kimmich|DM/RB|90|VEF|1995-02-08
+45|파블로비치|Aleksandar Pavlović|CM/DM|86|V|2004-05-03
+8|비쇼프|Tom Bischof|CM/LB|80|V|2005-06-28
+39|은디아예|Bara Sapoko Ndiaye|CM|71||2007-12-01
+10|무시알라|Jamal Musiala|AM/LW|88|D|2003-02-26
+34|사이바리|Ismael Saibari|AM/CM|84|SE|2001-01-28
+42|레나르트 카를|Lennart Karl|AM/RW|83|D|2008-02-22
+17|올리세|Michael Olise|RW/AM|92|VDF|2001-12-12
+14|루이스 디아스|Luis Díaz|LW|88|PD|1997-01-13
+7|그나브리|Serge Gnabry|LW/RW|82|S|1995-07-14
+36|코조에보라|Noah Codjo-Evora|RW/ST|70||2008-06-01
+9|케인|Harry Kane|ST|92|SVK|1993-07-28`,
+INT:`1|호셉 마르티네스|Josep Martínez|GK|82||1998-05-27
+49|프로베델|Ivan Provedel|GK|80||1994-03-17
+12|디젠나로|Raffaele Di Gennaro|GK|66||1993-10-03
+25|아칸지|Manuel Akanji|CB|85|V|1995-07-19
+31|비세크|Yann Aurel Bisseck|CB/RB|84|PH|2000-11-29
+95|바스토니|Alessandro Bastoni|CB|89|VT|1999-04-13
+6|스톤스|John Stones|CB/DM|81|V|1994-05-28
+28|파바르|Benjamin Pavard|CB/RB|81|T|1996-03-28
+32|디마르코|Federico Dimarco|LB|88|VF|1997-11-10
+30|카를루스 아우구스투|Carlos Augusto|LB/CB|82|E|1999-01-07
+99|스펜스|Djed Spence|RB/LB|82|P|2000-08-09
+11|루이스 엔히키|Luis Henrique|RB/RW|80|PD|2001-12-14
+20|찰하놀루|Hakan Çalhanoğlu|DM/CM|87|VFK|1994-02-08
+5|스탄코비치|Aleksandar Stanković|DM/CM|82||2005-08-03
+23|바렐라|Nicolò Barella|CM|88|EV|1997-02-07
+8|수치치|Petar Sučić|CM/DM|83|V|2003-10-25
+7|지엘린스키|Piotr Zieliński|CM/AM|83|V|1994-05-20
+21|커티스 존스|Curtis Jones|CM/AM|82||2001-01-30
+17|디우프|Andy Diouf|CM/RB|79|P|2003-05-17
+22|미키타리안|Henrikh Mkhitaryan|CM/AM|77||1989-01-21
+9|튀람|Marcus Thuram|ST|87|PH|1997-08-06
+10|라우타로|Lautaro Martínez|ST|90|SL|1997-08-22
+94|피오 에스포시토|Pio Esposito|ST|84|H|2005-06-28
+14|보니|Ange-Yoan Bonny|ST|81||2003-10-25`,
+ATM:`13|오블락|Jan Oblak|GK|88||1993-01-07
+1|무소|Juan Musso|GK|78||1994-05-06
+25|에스키벨|Salvi Esquivel|GK|65||2005-05-01
+14|마르코스 요렌테|Marcos Llorente|RB/CM|85|PE|1995-01-30
+18|푸빌|Marc Pubill|CB/RB|82|P|2003-06-20
+17|한츠코|Dávid Hancko|CB/LB|84|T|1997-12-13
+21|로메로|Cristian Romero|CB|86|TH|1998-04-27
+24|르노르망|Robin Le Normand|CB|83|H|1996-11-11
+27|도밍게스|Jorge Domínguez|CB|70||2009-01-01
+22|그리말도|Álex Grimaldo|LB|86|VF|1995-09-20
+30|다니 마르티네스|Dani Martínez|CB|70||2006-05-01
+23|히울만|Morten Hjulmand|DM/CM|85|TL|1999-06-25
+5|조니 카르도주|Johnny Cardoso|DM/CM|82||2001-09-20
+8|바리오스|Pablo Barrios|CM|86|EV|2003-06-15
+6|코케|Koke|CM/DM|80|VL|1992-01-08
+4|로드리 멘도사|Rodri Mendoza|CM|79|V|2005-03-15
+3|오베드 바르가스|Obed Vargas|CM/DM|75||2005-08-05
+7|이강인|Lee Kang-in|RW/AM|83|VDF|2001-02-19
+20|줄리아노 시메오네|Giuliano Simeone|RW|84|PE|2002-12-18
+10|바에나|Álex Baena|LW/AM|85|VF|2001-07-20
+11|루크먼|Ademola Lookman|LW/ST|84|PD|1997-10-20
+16|아르나우 오르티스|Arnau Ortiz|LW|72||2001-10-30
+19|훌리안 알바레스|Julián Álvarez|ST|90|SEK|2000-01-31
+9|쇠를로트|Alexander Sørloth|ST|83|HS|1995-12-05
+15|조너선 데이비드|Jonathan David|ST|83|S|2000-01-14`,
+DOR:`1|코벨|Gregor Kobel|GK|87||1997-12-06
+33|마이어|Alexander Meyer|GK|72||1991-04-13
+30|드레베스|Patrick Drewes|GK|67||1993-02-04
+3|안톤|Waldemar Anton|CB|83|T|1996-07-20
+4|슐로터베크|Nico Schlotterbeck|CB|87|VT|1999-12-01
+22|가두|Joane Gadou|CB|80|P|2007-01-17
+5|벤세바이니|Ramy Bensebaini|CB/LB|81|H|1995-04-16
+23|엠레 잔|Emre Can|CB/DM|77||1994-01-12
+39|필리포 마네|Filippo Mané|CB|73||2005-03-08
+49|레자니|Luca Reggiani|CB|70||2008-01-09
+26|뤼에르손|Julian Ryerson|RB/LB|82|EF|1997-11-17
+24|스벤손|Daniel Svensson|LB|82|E|2002-02-12
+36|카우앙 프라치스|Kauã Prates|LB|73|P|2008-08-12
+8|은메차|Felix Nmecha|CM/DM|85|S|2000-10-10
+25|페이르만|Joey Veerman|DM/CM|81|VF|1998-11-19
+7|조브 벨링엄|Jobe Bellingham|CM/DM|80|E|2005-09-23
+20|자비처|Marcel Sabitzer|CM|80||1994-03-17
+17|추쿠에메카|Carney Chukwuemeka|AM/CM|80|D|2003-10-20
+45|콘스탄텔리아스|Giannis Konstantelias|AM/LW|81|DV|2003-03-05
+19|카레차스|Konstantinos Karetsas|RW/AM|81|D|2007-11-19
+14|바이어|Maximilian Beier|LW/ST|83|P|2002-10-17
+21|파비우 실바|Fábio Silva|ST/LW|81|S|2002-07-19
+9|기라시|Serhou Guirassy|ST|87|SHK|1996-03-12
+40|이나시오|Samuele Inácio|ST/AM|74||2008-04-02
+41|알베르트|Mathis Albert|LW|71||2009-05-21`,
+SCP:`1|후이 실바|Rui Silva|GK|82||1994-02-07
+41|칼라이|Diego Callai|GK|66||2004-07-18
+22|프레스네다|Iván Fresneda|RB|79|P|2004-09-28
+13|바이아니디스|Georgios Vagiannidis|RB|78|P|2001-09-12
+25|이나시오|Gonçalo Inácio|CB|84|V|2001-08-25
+6|데바스트|Zeno Debast|CB|81|V|2003-10-24
+72|콰레스마|Eduardo Quaresma|CB/RB|79||2002-03-02
+55|이브라히마 바|Ibrahima Ba|CB|75||2005-01-01
+11|누누 산투스|Nuno Santos|LB/LW|77||1995-02-13
+20|막시 아라우호|Maximiliano Araújo|LB/LW|83|E|2000-02-15
+5|알티미라|Sergi Altimira|DM/CM|80||2001-08-25
+4|실라스 아네르센|Silas Andersen|DM/CM|77||2004-06-07
+77|둠비아|Issa Doumbia|CM|80|E|2003-08-29
+8|주앙 시몽이스|João Simões|CM|77||2007-01-06
+23|브라간사|Daniel Bragança|CM|79|V|1999-05-27
+14|코초라시빌리|Giorgi Kochorashvili|CM/DM|77||1999-06-29
+17|잘라자르|Rodrigo Zalazar|AM/CM/LW|82|SF|1999-08-12
+31|루이스 길례르미|Luis Guilherme|RW/AM|78|D|2006-02-09
+10|카타무|Geny Catamo|RW/LB|82|D|2001-01-26
+19|이란쿤다|Nestory Irankunda|RW/LW|76|P|2006-02-09
+58|플라비우 곤살베스|Flávio Gonçalves|LW|77||2007-06-01
+28|데리|Jesse Derry|LW|74||2007-06-26
+97|루이스 수아레스|Luis Suárez|ST|85|SK|1997-12-02
+7|이오아니디스|Fotis Ioannidis|ST|81|H|2000-01-10
+9|하파엘 넬|Rafael Nel|ST|72||2005-04-01`,
+GAL:`1|차크르|Uğurcan Çakır|GK|83||1996-04-05
+19|귀벤치|Günay Güvenç|GK|71||1991-06-25
+24|잔카트 일마즈|Jankat Yılmaz|GK|63||2004-08-16
+90|싱고|Wilfried Singo|RB/CB|82|PH|2000-12-25
+7|샬로이|Roland Sallai|RB/RW|80|E|1997-05-22
+6|다빈손 산체스|Davinson Sánchez|CB|82|P|1996-06-12
+42|바르다크츠|Abdülkerim Bardakcı|CB|80|H|1994-09-07
+3|비치아부|El Chadaille Bitshiabu|CB|76||2005-05-16
+23|아이한|Kaan Ayhan|CB/DM|74||1994-11-10
+4|야콥스|Ismail Jakobs|LB|79|P|1999-08-17
+17|엘말르|Eren Elmalı|LB|78||2000-07-07
+88|카라타시|Kazımcan Karataş|LB|70||2003-01-16
+34|토레이라|Lucas Torreira|DM|82|TE|1996-02-11
+99|레미나|Mario Lemina|DM/CM|79||1993-09-01
+18|우고추쿠|Lesley Ugochukwu|DM/CM|77||2004-03-26
+8|사라|Gabriel Sara|CM|82|VF|1999-06-26
+20|귄도안|İlkay Gündoğan|CM/AM|80|V|1990-10-24
+74|은야가|Renato Nhaga|CM|73||2007-03-27
+83|바트라코프|Aleksey Batrakov|AM|83|SV|2005-06-09
+10|자네|Leroy Sané|RW/LW|82|PD|1996-01-11
+11|유누스 아크귄|Yunus Akgün|RW/LW|80|D|2000-07-07
+27|하파엘 레앙|Rafael Leão|LW|86|PD|1999-06-10
+53|바르쉬 일마즈|Barış Alper Yılmaz|LW/ST|82|PE|2000-05-23
+45|오시멘|Victor Osimhen|ST|89|SHPK|1998-12-29
+21|데니즈 귈|Deniz Gül|ST|76||2004-07-02`,
+POR:`99|디오구 코스타|Diogo Costa|GK|87|V|1999-09-19
+14|하무스|Cláudio Ramos|GK|74||1991-11-16
+24|주앙 코스타|João Costa|GK|67||1996-02-02
+20|알베르투 코스타|Alberto Costa|RB|79|P|2003-09-29
+52|마르팀 페르난드스|Martim Fernandes|RB/LB|78||2006-01-18
+5|베드나레크|Jan Bednarek|CB|81|H|1996-04-12
+4|키비오르|Jakub Kiwior|CB/LB|81|V|2000-02-15
+18|네우엔 페레스|Nehuén Pérez|CB|78||2000-06-24
+21|프르피치|Dominik Prpić|CB|73||2004-05-19
+74|프란시스쿠 모라|Francisco Moura|LB|78|E|1999-08-16
+12|자이두|Zaidu Sanusi|LB|76|P|1997-06-13
+33|소우자|Souza|LB|75||2006-06-16
+22|바렐라|Alan Varela|DM|81|T|2001-07-04
+13|로사리오|Pablo Rosario|DM/CB|78||1997-01-07
+8|프로홀트|Victor Froholdt|CM|84|E|2006-02-24
+10|가브리 베이가|Gabri Veiga|CM/AM|81|S|2002-05-27
+16|황인범|Hwang In-beom|CM|79|V|1996-09-20
+42|세코 포파나|Seko Fofana|CM|77||1995-05-07
+7|윌리앙 고메스|William Gomes|RW|80|D|2006-03-02
+11|페페|Pepê|RW/RB|80|E|1997-02-24
+17|보르하 사인스|Borja Sainz|LW|80|D|2001-02-01
+77|피에투셰프스키|Oskar Pietuszewski|LW|78|D|2008-05-20
+37|가브리에우 멕|Gabriel Mec|LW|73||2008-04-11
+9|사무|Samu Aghehowa|ST|84|SH|2004-05-05
+19|안드레 실바|André Silva|ST|78||1995-11-06
+29|히메네스|Santiago Giménez|ST|79|S|2001-04-18`,
+VIL:`1|루이스 주니오르|Luiz Júnior|GK|81||2001-01-14
+13|루벤 고메스|Rubén Gómez|GK|66||2002-01-15
+15|모우리뇨|Santiago Mouriño|RB/CB|80|T|2002-02-13
+3|프리먼|Alex Freeman|RB|77|P|2004-08-09
+8|포이스|Juan Foyth|CB/RB|81||1998-01-12
+12|헤나투 베이가|Renato Veiga|CB/LB|82|H|2003-07-29
+2|로간 코스타|Logan Costa|CB|80|P|2001-04-01
+6|파우 나바로|Pau Navarro|CB/RB|77||2005-04-22
+20|카를로스 로메로|Carlos Romero|LB|80|P|2001-10-29
+23|카르도나|Sergi Cardona|LB|79|E|1999-07-08
+18|파페 게예|Pape Gueye|CM/DM|84|H|1999-01-24
+14|코메사냐|Santi Comesaña|CM|81|E|1996-10-05
+24|티아고 페르난데스|Thiago Fernández|CM/AM|75||2004-03-16
+16|마시아|Carlos Maciá|CM|72||2005-05-01
+28|디아타|Alassane Diatta|CM/DM|71||2005-01-01
+10|몰레이로|Alberto Moleiro|LW/AM|84|D|2003-09-30
+17|뷰캐넌|Tajon Buchanan|RW/LW|81|P|1999-02-08
+19|니콜라 페페|Nicolas Pépé|RW|82|D|1995-05-29
+11|아코마흐|Ilias Akhomach|RW|78|D|2004-04-16
+27|카바네스|Pau Cabanes|RW|72||2005-02-17
+9|미카우타제|Georges Mikautadze|ST|83|SD|2000-10-31
+7|헤라르드 모레노|Gerard Moreno|ST|82|SV|1992-04-07
+22|아요세 페레스|Ayoze Pérez|ST/AM|81|S|1993-07-29
+21|올루와세이|Tani Oluwaseyi|ST|78|P|2000-05-15`,
+COM:`1|뷔테즈|Jean Butez|GK|83||1995-06-08
+97|로베르트 산체스|Robert Sánchez|GK|81||1997-11-18
+22|비고리토|Mauro Vigorito|GK|61||1990-05-22
+27|얀 코투|Yan Couto|RB|79|P|2002-06-03
+28|스몰치치|Ivan Smolčić|RB/CB|77||2000-08-17
+4|하코보 라몬|Jacobo Ramón|CB|81|H|2005-01-06
+99|찰로바|Trevoh Chalobah|CB/RB|83|TP|1999-07-05
+2|켐프|Marc-Oliver Kempf|CB|77|H|1995-01-28
+53|캄브왈라|Willy Kambwala|CB/RB|76||2004-08-25
+13|도세나|Alberto Dossena|CB|72||1998-10-13
+18|골다니가|Edoardo Goldaniga|CB|71||1993-11-02
+3|알렉스 바예|Álex Valle|LB|78||2004-04-25
+16|카이키|Kaiki Bruno|LB|79|P|2003-03-08
+5|페로네|Máximo Perrone|DM/CM|82|V|2003-01-07
+21|리치|Samuele Ricci|DM/CM|80|V|2001-08-21
+6|밀라|Luis Milla|CM/DM|81|V|1994-10-07
+7|다쿠냐|Lucas Da Cunha|CM/AM/LW|82|V|2001-06-09
+8|카케레|Maxence Caqueret|CM/DM|80|E|2000-02-15
+15|라흐도|Adrian Lahdo|CM|69||2007-12-26
+10|니코 파스|Nico Paz|AM/CM|88|SVD|2004-09-08
+20|바투리나|Martin Baturina|AM/LW|82|D|2003-02-16
+30|리베랄리|Mattia Liberali|AM/RW|73||2007-04-06
+11|디아오|Assane Diao|RW/LW/ST|82|P|2005-09-07
+17|헤수스 로드리게스|Jesús Rodríguez|LW/RW|80|D|2005-11-21
+42|아다이|Jayden Addai|RW/LW|76|P|2005-08-26
+9|두비카스|Anastasios Douvikas|ST|82|S|1999-08-02
+90|모이스 켄|Moise Kean|ST|83|PS|2000-02-28`,
+BET:`1|발레스|Álvaro Valles|GK|81||1997-07-25
+13|디에고 콘데|Diego Conde|GK|79||1998-10-28
+2|베예린|Héctor Bellerín|RB|79|P|1995-03-19
+12|앙헬 오르티스|Ángel Ortiz|RB|75||2004-10-05
+3|디에고 요렌테|Diego Llorente|CB|78||1993-08-16
+4|나탕|Natan|CB|81|T|2001-02-06
+5|바르트라|Marc Bartra|CB|78|V|1991-01-15
+16|발렌틴 고메스|Valentín Gómez|CB/LB|79||2003-06-26
+11|프란 가르시아|Fran García|LB|80|P|1999-08-14
+23|피르포|Junior Firpo|LB|77||1996-08-22
+6|파쿤도 베르날|Facundo Bernal|DM|79|T|2003-08-21
+21|로카|Marc Roca|DM/CM|78||1996-11-26
+18|데오사|Nelson Deossa|CM/DM|79||2000-02-06
+15|피달고|Álvaro Fidalgo|CM|80|V|1997-04-09
+8|포르날스|Pablo Fornals|CM/AM/LW|82|E|1996-02-22
+20|로셀소|Giovani Lo Celso|AM/CM|81|V|1996-04-09
+22|이스코|Isco|AM|83|VDF|1992-04-21
+17|리켈메|Rodrigo Riquelme|LW/RW/AM|80|D|2000-04-02
+14|로사다|Iker Losada|AM/ST|74||2001-08-01
+7|안토니|Antony|RW|85|DS|2000-02-24
+52|파블로 가르시아|Pablo García|RW|75||2006-05-31
+24|루이발|Aitor Ruibal|RB/RW|77|E|1996-03-22
+10|에잘줄리|Abde Ezzalzouli|LW|84|PD|2001-12-17
+9|쿠초 에르난데스|Cucho Hernández|ST|82|S|1999-04-22
+19|패럿|Troy Parrott|ST|81|S|2002-02-04`
+};
+/* ===== 해외 팀 실제 선수 끝 ===== */
 if (typeof module !== "undefined") module.exports = { DATA_VER, CLUBS, REAL_TABLE, REAL_GOALS, REAL_ASSISTS, SQUADS, ROUNDS };
