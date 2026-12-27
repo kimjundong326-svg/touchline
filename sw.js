@@ -1,7 +1,7 @@
 /* 터치라인 오프라인 실행 도우미
    한 번 열어 본 파일을 폰에 보관해 두고, 인터넷이 없으면 보관한 파일로 게임을 엽니다.
    인터넷이 있으면 항상 새 파일을 먼저 받아서 업데이트가 자동으로 적용됩니다. */
-const VERSION = "touchline-202612270721";                                   // 파일을 고칠 때마다 이 값이 바뀌면 예전 보관분을 지운다
+const VERSION = "touchline-202612270726";                                   // 파일을 고칠 때마다 이 값이 바뀌면 예전 보관분을 지운다
 const FILES = ["./", "index.html", "data.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("touchline-") && n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
