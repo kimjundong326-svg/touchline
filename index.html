@@ -1857,13 +1857,16 @@ document.addEventListener("input", e => { if (e.target.id === "q") { sub.q = e.t
 document.addEventListener("change", e => { if (e.target.id === "srt") { sub.srt = e.target.value; sub.lim = 30; $("#ml").innerHTML = marketList(); } if (e.target.id === "rsel") { sub.fr = +e.target.value; redraw(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sh.classList.contains("on") && $(".x", sh)) ACT.close(); });
 /* 아이폰 홈 화면 앱은 화면 높이를 위쪽 상태 표시줄만큼(47~62px) 짧게 알려 줘서 아래에 빈칸이 남는다.
-   그럴 때만 실제 폰 화면 높이로 맞춘다 (사파리, 안드로이드, 컴퓨터에서는 아무 일도 하지 않음) */
+   알려 주는 값이 그때그때 달라 믿을 수 없으므로, 세로로 전체 화면을 쓰는 홈 화면 앱이면 항상 실제 폰 화면 높이를 쓴다.
+   (사파리, 안드로이드, 컴퓨터에서는 아무 일도 하지 않음) */
+const topEl = document.createElement("i"); topEl.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:var(--top)"; document.body.append(topEl);      // 위쪽 여백을 재는 자
 function fitApp() {
-  const R = document.documentElement, p = document.createElement("i"); p.style.cssText = "position:fixed;visibility:hidden;padding-top:var(--top)"; document.body.append(p); const top = parseFloat(getComputedStyle(p).paddingTop) || 0; p.remove();
-  const tall = innerHeight >= innerWidth, full = Math.max(screen.width, screen.height), gap = full - innerHeight, on = navigator.standalone === true && tall && gap > 0 && gap <= top + 2;
-  if (on) { R.style.setProperty("--ah", full + "px"); R.classList.add("fit"); } else if (!tall || gap <= 0) R.classList.remove("fit"); if (on && scrollY) scrollTo(0, 0);
+  if (navigator.standalone !== true) return; const R = document.documentElement, W = Math.min(screen.width, screen.height), H = Math.max(screen.width, screen.height) + "px", up = Math.abs(innerWidth - W) < 2;
+  if (!up) R.classList.remove("fit"); else if (topEl.offsetHeight > 0 && !(R.classList.contains("fit") && R.style.getPropertyValue("--ah") === H)) { R.style.setProperty("--ah", H); R.classList.add("fit"); }
+  if (up && scrollY && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) scrollTo(0, 0);      // 글자를 입력하는 중에는 건드리지 않는다
 }
-fitApp(); ["resize", "orientationchange", "pageshow"].forEach(e => addEventListener(e, () => { fitApp(); setTimeout(fitApp, 300); }));
+fitApp(); ["resize", "orientationchange", "pageshow", "focus"].forEach(e => addEventListener(e, () => { fitApp(); setTimeout(fitApp, 300); })); document.addEventListener("visibilitychange", fitApp);
+if (navigator.standalone === true) setInterval(() => { if (document.visibilityState === "visible") fitApp(); }, 700);      // 어떤 이유로 풀리더라도 1초 안에 다시 맞춘다
 document.addEventListener("focusout", () => setTimeout(() => { if (scrollY) scrollTo(0, 0); }, 60));      // 키보드가 닫힌 뒤 화면이 밀려 있지 않게
 addEventListener("resize", () => { if (scr === "live" && L) drawMom(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && scr === "live" && L) keepAwake(true); else if (L) saveLive(true); });      // 다른 앱으로 나갈 때도 저장
