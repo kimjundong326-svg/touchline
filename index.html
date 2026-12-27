@@ -23,21 +23,21 @@
 :root[data-theme=dark]{--bg:#17121a;--soft:#221b26;--ink:#f4eef2;--mut:#b3a5af;--line:#3a2f3f;--good:#6fd39b;--bad:#ff8d84;--warn:#f2b45c;--sel:var(--d1);--onsel:var(--ond);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;height:100%}
-body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;overflow:hidden}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :root{--H:100dvh}html.fit{--H:var(--ah)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 body{word-break:keep-all;overflow-wrap:anywhere}h1,h2,h3,p{margin:0;text-wrap:pretty}h2{font-size:18px;font-weight:700;line-height:1.3}
-#app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1080px;margin:0 auto;position:relative;overflow:hidden}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1080px;margin:0 auto;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
 html.fit,html.fit body,html.fit #app{height:var(--ah)}
-#mn{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#mn{flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .n{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600}
 .mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}.row{display:flex;align-items:center;gap:10px}.sp{flex:1}.wrap{flex-wrap:wrap}.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 .sec{padding:20px 16px 4px}.sec>h2{margin-bottom:10px}.cols{display:grid;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}.sec{padding-inline:24px}}
 /* 버튼 */
 .b{min-height:48px;padding:0 18px;text-align:center;border-radius:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sel);color:var(--onsel);border:1px solid var(--sel);border-color:color-mix(in srgb,var(--onsel) 22%,var(--sel));transition:transform .15s ease-out,opacity .15s}
-.b:active,.chip:active,.li:active,.club:active,.bench button:active,.lb:active{transform:scale(.97)}#tb button:active svg,.pl:active svg{transform:scale(.86)}#tb button:active,td button:active,.inf:active,.x:active{opacity:.55}.arm,.chip.arm,.club.arm{background:#ffd166!important;color:#251a22!important;border-color:#c79a2e!important}.b[disabled]{opacity:.45;cursor:default}.b.w{width:100%}.b.alt{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.b:active,.chip:active,.bench button:active{transform:scale(.97)}.li:active,.club:active,.lb:active{background:var(--soft)}#tb button:active svg,.pl:active svg{transform:scale(.86)}#tb button:active,td button:active,.inf:active,.x:active{opacity:.55}.arm,.chip.arm,.club.arm{background:#ffd166!important;color:#251a22!important;border-color:#c79a2e!important}.b[disabled]{opacity:.45;cursor:default}.b.w{width:100%}.b.alt{background:var(--soft);color:var(--ink);border-color:var(--line)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:44px;padding:0 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:15px;transition:transform .15s ease-out;white-space:nowrap;text-align:center}
 .chip[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}.chips.eq .chip{flex:1;padding:0 6px}.chips.tall{flex-wrap:nowrap}.chips.tall .chip{white-space:normal;word-break:keep-all;line-height:1.25;min-height:56px}
 /* 목록 한 줄 */
@@ -46,6 +46,7 @@ html.fit,html.fit body,html.fit #app{height:var(--ah)}
 .ov{font-family:var(--num);font-weight:700;font-size:24px;width:32px;text-align:right;line-height:1}
 .bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ink);border-radius:4px}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdg{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:10px 16px;padding:10px 16px 14px;border-bottom:1px solid var(--line)}
 /* 선수 상태 표시 */
 .nt{display:flex;align-items:center;gap:4px;min-width:0}.nt .ell{min-width:0;flex:0 1 auto}
 .tg{flex:none;display:inline-block;font-family:inherit;font-size:12px;line-height:18px;font-weight:700;font-style:normal;padding:0 5px;border-radius:5px;white-space:nowrap;background:var(--tb);color:var(--tc)}
@@ -58,7 +59,7 @@ html.fit,html.fit body,html.fit #app{height:var(--ah)}
 /* 위쪽 구단 띠 */
 #hd{background:var(--c1);color:var(--on);padding:calc(10px + var(--top)) 16px 10px;display:flex;align-items:center;gap:10px}#hd h1{font:400 22px/1.15 var(--disp);letter-spacing:.2px}#hd h1,.sb>b,.hero .vs b,.edh h1{padding-top:.18em}
 /* 겹쳐 뜨는 창 */
-#sheet{position:absolute;inset:0;background:rgba(20,10,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}#sheet.on{display:flex}#sheet>div{background:var(--bg);width:100%;max-width:560px;max-height:88%;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:16px 0 var(--sb);animation:up .2s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}
+#sheet{position:absolute;inset:0;background:rgba(20,10,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}#sheet.on{display:flex}#sheet>div{background:var(--bg);width:100%;max-width:560px;max-height:88%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:16px 0 var(--sb);animation:up .2s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}
 .x{width:44px;height:44px;border-radius:22px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex:none}
 #toast{position:absolute;left:16px;right:16px;top:calc(6px + var(--top));z-index:9;display:none;justify-content:center;pointer-events:none}#toast.on{display:flex}#toast span{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.35;max-width:480px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.18);animation:dn .18s ease-out}@keyframes dn{from{transform:translateY(-12px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -77,7 +78,7 @@ html.fit,html.fit body,html.fit #app{height:var(--ah)}
 .sb{background:var(--c1);color:var(--on);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:calc(10px + var(--top)) 14px 10px}.sb>b{font:400 19px/1.15 var(--disp)}.sb>b:last-child{text-align:right}.sb .sc{text-align:center}.sb .sc strong{font:700 44px/.95 var(--num);font-variant-numeric:tabular-nums;display:block;white-space:nowrap}.sb .sc span{font:600 17px/1.2 var(--num)}
 #cvw{position:relative;background:#2a7147}#cv{display:block;width:100%}#flash{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(18,40,27,.62);color:#fff;text-align:center}#flash.on{display:flex}#flash b{font:400 56px/1 var(--disp)}#flash span{font-weight:700;font-size:18px;margin-top:6px}
 #mom{display:block;width:100%;height:42px;background:var(--soft)}
-.live{display:flex;flex-direction:column;height:100%}.feed{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 10px}.fd{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:7px 16px;font-size:15px;line-height:1.45}.fd .n{color:var(--mut);font-size:17px;line-height:1.3}.fd.goal{background:var(--sel);color:var(--onsel);font-weight:700}.fd.goal .n{color:inherit}.fd.opp{background:var(--soft);font-weight:700}.fd.imp{font-weight:700}
+.s3{display:grid;grid-template-columns:minmax(2.7ch,1fr) auto minmax(2.7ch,1fr);gap:7px;align-items:baseline;white-space:nowrap}.s3>:first-child{text-align:right}.live{display:flex;flex-direction:column;height:100%}.feed{flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 10px}.fd{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:7px 16px;font-size:15px;line-height:1.45}.fd .n{color:var(--mut);font-size:17px;line-height:1.3}.fd.goal{background:var(--sel);color:var(--onsel);font-weight:700}.fd.goal .n{color:inherit}.fd.opp{background:var(--soft);font-weight:700}.fd.imp{font-weight:700}
 .cmp{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;align-items:center;padding:5px 0;font-size:14px}.cmp .n{font-size:19px}.cmp .n:last-child{text-align:right}.cmp div{text-align:center}.cmp .bar{display:flex;margin-top:3px}.cmp .bar i:first-child{background:var(--mut);border-radius:4px 0 0 4px}.cmp .bar i:last-child{background:var(--mut);border-radius:0 4px 4px 0;margin-left:2px}
 table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color:var(--mut);font-weight:600;padding:8px 4px;text-align:right}td{padding:0 4px;height:44px;border-top:1px solid var(--line);text-align:right;font-family:var(--num);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}td.t,th.t{text-align:left}td.t{font:600 15px/1.2 "Pretendard Variable",Pretendard,sans-serif}td:first-child,th:first-child{padding-left:16px;text-align:left}td:last-child,th:last-child{padding-right:16px}tr.me td{background:var(--sel);color:var(--onsel)}tr.cut td{border-top:2px solid var(--ink)}
 .fx{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}.fx>:first-child{text-align:right}.fx .n{text-align:center;font-size:20px}.fx.me{background:var(--soft)}
@@ -89,11 +90,11 @@ input[type=search]{width:100%;height:46px;border-radius:10px;border:1px solid va
 .foot{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;padding:10px 16px calc(10px + var(--bt));background:var(--bg);border-top:1px solid var(--line);margin-top:20px}.foot .b{min-height:52px}
 .note{padding:12px 14px;border-radius:10px;background:var(--soft);font-size:14px}.note+.note{margin-top:8px}
 .pm{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px;padding:5px 0;line-height:1.45}.pm b{width:22px;height:22px;border-radius:11px;text-align:center;font:700 16px/22px var(--num);color:#fff;background:#75676f}.pm .p{background:#1d7a48}.pm .m{background:#b5302c}
-.bench{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}.bench button{flex:none;width:76px;min-height:64px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-align:center;padding:6px 4px;font-size:13px;font-weight:600}.bench b{display:block;font:700 20px/1.1 var(--num)}
+.bench{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;padding:4px 16px 10px;scrollbar-width:none}.bench button{flex:none;width:76px;min-height:64px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-align:center;padding:6px 4px;font-size:13px;font-weight:600}.bench b{display:block;font:700 20px/1.1 var(--num)}
 .pl.sel svg{outline:3px solid #fff;outline-offset:2px;border-radius:8px}.pl.hole b{background:#b5302c}
 /* 선수 에디터 */
 .edh{position:sticky;top:0;z-index:2;background:var(--c1);color:var(--on);padding:calc(6px + var(--top)) 16px 6px 6px;display:flex;align-items:center;gap:4px}.edh button{width:44px;height:44px;text-align:center;font-size:24px}.edh h1{font:400 22px/1.15 var(--disp)}
-select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit;padding:0 10px;font:600 16px/1.2 inherit;font-family:inherit;width:100%}
+select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit;padding:0 10px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;width:100%}
 .rg{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"l l v" "m r p";column-gap:10px;align-items:center;padding:4px 0}.rg label{grid-area:l;font-size:15px;font-weight:600}.rg b{grid-area:v;text-align:right;font-size:22px;line-height:1.2}.rg.big b{font-size:34px;line-height:1.05}.rg .chip{padding:0;font-size:18px}.rg .chip:first-of-type{grid-area:m}.rg .chip:last-of-type{grid-area:p}
 .rg input{grid-area:r;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:pan-y}.rg input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:14px;background:var(--sel);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}.rg input::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}.rg input::-moz-range-thumb{width:24px;height:24px;border-radius:14px;background:var(--sel);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
 .eh{font-size:16px;font-weight:700;margin:18px 0 8px}.edf{position:sticky;bottom:calc(-1*var(--sb));display:flex;gap:8px;padding:12px 16px var(--sb);margin:16px 0 calc(-1*var(--sb));background:var(--bg);border-top:1px solid var(--line)}
@@ -565,7 +566,7 @@ function applyMatch(M) {
     for (const id in S.pr) {
       const p = G.P[id]; if (my && S.played[id] >= 85 && !isGK(id)) { my.fn++; my.fe += S.cd[id]; my.fb += p.cd + 3 - (p.cd + 3 - S.cd[id]) / fm; } p.cd = S.cd[id]; if (cup) { p.k = p.k || [0, 0, 0]; p.k[0]++; } else { p.ap++; p.rs += S.pr[id]; } p.fr = [...p.fr, Math.round(S.pr[id] * 10) / 10].slice(-5); p.mo = clamp(p.mo + mdn(d * 4 + (S.pr[id] - 6.6) * 2 + 1), 5, 100); p.st = 0;
       if (S.yc[id] && !cup) { p.y++; if (p.y === 5 || p.y === 10) p.sus = Math.max(p.sus, p.y === 5 ? 1 : 2); }      // 경고 누적은 리그 경기만 센다
-      const gf = XT(S.c) ? 0 : growF(p.o, p.pt, gAge(id)), o0 = p.o, gi = my ? (isGK(id) ? stE("gkg", "gk") : gm) : lnMine(id) ? stE("lng", "lo") : 1; if (gf) p.o = Math.min(p.pt, p.o + .035 * gi * gf * Math.max(0, S.pr[id] - 5.8) * (S.played[id] / 90) * (S.c === G.me && G.train === "youth" && age(id) <= 23 ? 2.2 : 1)); if (my) { const g = p.o - o0; if (isGK(id)) { my.gg += g; my.gh += g / gi; } else { my.gr += g; my.gb += g / gm; } }
+      const gf = XT(S.c) ? 0 : growF(p.o, p.pt, gAge(id)), o0 = p.o, gi = my ? (isGK(id) ? stE("gkg", "gk") : gm) * facG() : lnMine(id) ? stE("lng", "lo") : 1; if (gf) p.o = Math.min(p.pt, p.o + .035 * gi * gf * Math.max(0, S.pr[id] - 5.8) * (S.played[id] / 90) * (S.c === G.me && G.train === "youth" && age(id) <= 23 ? 2.2 : 1)); if (my) { const g = p.o - o0; if (isGK(id)) { my.gg += g; my.gh += g / gi; } else { my.gr += g; my.gb += g / gm; } }
     }
     squadOf(S.c).forEach(id => { if (!(id in S.pr)) { const p = G.P[id]; if (!cup && !p.inj) p.st++; p.mo = clamp(p.mo + mdn(d * 1.5 - (p.o > 79 && !p.inj && p.st > 2 ? 2.5 : 0)), 5, 100); } });
     S.sc.forEach(x => { if (cup) { G.P[x.id].k[1]++; if (x.as) G.P[x.as].k[2]++; } else { G.P[x.id].g++; if (x.as) G.P[x.as].a++; } });
@@ -630,7 +631,7 @@ const potOf = (o, a, h) => a <= 23 ? Math.min(95, o + (24 - a) * (.5 + (h % 10) 
 const fresh = (c, o, pt) => ({ c, o, pt, cd: ri(90, 100), mo: 62, inj: 0, sus: 0, y: 0, ap: 0, g: 0, a: 0, rs: 0, fr: [], st: 0, lst: 0, mv: 0, k: [0, 0, 0] });
 function newTac(c, fam) { const f = CLUBS[c].f, xi = pickXI(c, f); return { f, xi, want: [...xi], bench: [], ment: 0, sty: CLUBS[c].sty, prs: CLUBS[c].prs, fam: { [f]: fam } }; }
 function newGame(club, mode, ed, hide) {                                   // ed: 에디터에서 고쳐 둔 새 게임용 명단
-  G = { v: 3, cal: 1, day: mode === "x" ? "2026-12-26" : "2026-08-22", tro: [], dv: DATA_VER, sv: Date.now() % 1e9, mode, me: club, season: 1, r: mode === "x" ? 16 : 0, P: {}, ng: {}, gone: [], lg: [...FIRST], tv: tvNew(club), map: {}, coh: {}, xs: { out: {}, yr: 1, n: {} }, ln: {}, res: [], base: mode === "x" ? JSON.parse(JSON.stringify(REAL_TABLE)) : null, bud: 0, conf: 60, mg: 0, train: "tac", inbox: [], offers: [], neg: {}, hist: [], n: 0, chat: 0 };
+  G = { v: 3, cal: 1, day: mode === "x" ? "2026-12-26" : "2026-08-22", tro: [], dv: DATA_VER, sv: Date.now() % 1e9, mode, me: club, season: 1, r: mode === "x" ? 16 : 0, P: {}, ng: {}, gone: [], lg: [...FIRST], tv: tvNew(club), bd: bdNew(), fc: {}, map: {}, coh: {}, xs: { out: {}, yr: 1, n: {} }, ln: {}, res: [], base: mode === "x" ? JSON.parse(JSON.stringify(REAL_TABLE)) : null, bud: 0, conf: 60, mg: 0, train: "tac", inbox: [], offers: [], neg: {}, hist: [], n: 0, chat: 0 };
   tvLink(); G.bud = r1(CLUBS[club].bud * (mode === "x" ? .7 : 1)); if (G.bud >= 10) G.bud = Math.round(G.bud); G.px = {}; resetPL(); for (const id in ed || {}) if (BASE[id] || EB[id]) { const e = ed[id], b = BASE[id] || EB[id], x = {}; ["b", "pos", "fl", "at"].forEach(k => { if (e[k] != null) x[k] = e[k]; }); if (e.pt != null) x.cap = 1; x.og = [b.o, potOf(b.o, age(id), hash(id)), { b: b.b, pos: b.pos, fl: b.fl }]; G.px[id] = x; }
   resetPL({}, ed); IDS.forEach(id => { const q = PL[id]; G.P[id] = fresh(q.c, q.o, q.o); }); IDS.forEach(id => { const o = PL[id].o, e = ed && ed[id]; G.P[id].pt = e && e.pt != null ? Math.max(o, e.pt) : Math.max(o, potOf(o, age(id), hash(id))); }); resetPL(G.ng, G.px); tvPad();
   if (mode === "x") {                                                // 실제 성적을 팀 분위기와 응집력으로 옮긴다
@@ -679,6 +680,7 @@ function playRound(myM) {
 function famUp(n) { const t = G.tac, f = t.f; for (const k in t.fam) if (k !== f) t.fam[k] = Math.max(20, t.fam[k] - 1); t.fam[f] = clamp((t.fam[f] || stE("fam0", "as")) + Math.round(n * stE("fam", "as")), 0, 100); }      // 쓰는 포메이션의 숙련도는 오르고 나머지는 조금씩 잊는다
 /* 내 경기 뒤 공통 처리: 부상·징계 소식, 출전 약속, 기자회견 결과 */
 function after(M, pt) {
+  bdGate(M);
   const S = M.s[M.my], me = G.me; (S.inj || []).forEach(x => { const n = G.P[x.id].inj; if (n) mail("inj", `${PL[x.id].ko} 부상`, `${jo(PL[x.id].ko, "은", "는")} 약 ${injT(n)} 동안 나설 수 없습니다.`); });
   if (G.promise) { const ok = S.played[G.promise] > 0, p = G.P[G.promise]; if (p) { p.mo = clamp(p.mo + (ok ? 12 : -18), 5, 100); mail("info", ok ? "약속을 지켰습니다" : "약속을 어겼습니다", `${PL[G.promise].ko}의 사기가 ${ok ? "올랐습니다" : "크게 떨어졌습니다"}.`); } G.promise = null; }
   if (G.brag) { const w = pt === 3; squadOf(me).forEach(id => { G.P[id].mo = clamp(G.P[id].mo + (w ? 5 : -4), 5, 100); }); G.brag = 0; }
@@ -688,7 +690,7 @@ function after(M, pt) {
 }
 /* 다음 우리 경기 날까지 시간을 보낸다. league = 방금 끝난 경기가 리그인지 */
 function wrap(league) {
-  roll(); const rt = [...new Set(BACK)].filter(id => G.P[id] && G.P[id].c === G.me && canPlay(id)); if (rt.length) mail("info", "복귀 소식", `${rt.map(id => PL[id].ko).join(", ")}, 다음 경기부터 뛸 수 있습니다.`); BACK = []; scTick(); fixXI(); if (!league) return;
+  roll(); const rt = [...new Set(BACK)].filter(id => G.P[id] && G.P[id].c === G.me && canPlay(id)); if (rt.length) mail("info", "복귀 소식", `${rt.map(id => PL[id].ko).join(", ")}, 다음 경기부터 뛸 수 있습니다.`); BACK = []; scTick(); bdTick(); fixXI(); if (!league) return;
   stMonth(); market(); if (rnd() < .5 && nextFix()) event();
   const W = wIdx(); if (G.r === W[1]) mail("info", "겨울 이적시장 개장", "1월 한 달 동안 선수를 사고팔 수 있습니다."); if (G.r === W[0] && G.season === 1) mail("info", "여름 이적시장 마감", "다음 이적시장은 1월에 열립니다."); if (G.r === W[2]) mail("info", "이적시장 마감", "다음 이적시장은 여름에 열립니다.");
 }
@@ -770,7 +772,7 @@ function jobOffers(kind) {                                            // kind: s
 }
 function takeover(c) {                                                // 시즌 도중 다른 팀으로
   G.hist.push({ s: G.season, c: G.me, rk: rankOf(G.me), pts: table()[rankOf(G.me) - 1].pts, out: 1, k: myD() }); squadOf(G.me).forEach(id => { G.P[id].lst = 0; });
-  lnEnd(); const rk = rankOf(c); if (G.tv) tvSwitch(c); G.me = c; G.tgt = myD() ? tgtQ(myD(), (CLUBS[c].tgt + rk) / 2 + 1) : clamp(Math.round((CLUBS[c].tgt + rk) / 2 + 1), 1, 17); G.conf = 60; G.mg = 0; G.offers = []; G.wn = {}; G.neg = {}; G.inbox = []; G.promise = null; G.note = null; G.bud = r1(CLUBS[c].bud * .5); G.tac = newTac(c, 40); stMove(c); const lost = scMove();
+  lnEnd(); const rk = rankOf(c); if (G.tv) tvSwitch(c); G.me = c; G.tgt = myD() ? tgtQ(myD(), (CLUBS[c].tgt + rk) / 2 + 1) : clamp(Math.round((CLUBS[c].tgt + rk) / 2 + 1), 1, 17); G.conf = 60; G.mg = 0; G.offers = []; G.wn = {}; G.bd = { ...bdNew(), p: G.bd.p }; G.neg = {}; G.inbox = []; G.promise = null; G.note = null; G.bud = r1(CLUBS[c].bud * .5); G.tac = newTac(c, 40); stMove(c); const lost = scMove();
   mail("board", "새로운 도전", `${CLUBS[c].n} 감독으로 부임했습니다. 현재 ${dvOf().n} ${rk}위이며, 남은 시즌 목표는 "${goalText()}"입니다.`); if (lost) mail("info", "사전 합의가 사라졌습니다", `팀을 옮기면서 전 구단에서 합의한 ${lost}명은 데려올 수 없습니다.`); stAsk(); roll();
 }
 function nextLeague() { if (G.tv) return nextPL(); if (G.r < 38) return G.lg; const T = table(), down = T.slice(17).map(t => t.c); return [...G.lg.filter(c => !down.includes(c)), ...ALL.filter(c => !G.lg.includes(c))]; }
@@ -781,12 +783,12 @@ const ENAMES = "Ashcombe Bradshaw Colliss Dunmore Ellsworth Farrow Gilmore Hadle
 function newKid(c) {                                                  // 유스 출신 신인 (가상의 선수)
   const need = POS_ORD.map(p => [squadOf(c).filter(id => PL[id].pos[0] === p).length / { GK: 3, CB: 5, CM: 4, ST: 3 }[p] || squadOf(c).filter(id => PL[id].pos[0] === p).length / 2, p]).sort((a, b) => a[0] - b[0]), pos = rnd() < .6 ? need[0][1] : pickOne(POS_ORD), k = ri(0, NAMES.length - 1), L = "ABCDEGHJKLMNRST"[ri(0, 14)], id = "N" + (++G.n) + c, yr = 2026 + G.season - 1 - ri(17, 18), fl = pickOne(["", "P", "S", "V", "D", "T", "H", "E"]);
   const nums = squadOf(c).map(x => PL[x].num); let num = ri(40, 79); while (nums.includes(num)) num++; const kl = CLUBS[c].rep - 65, o = Math.round(Math.max(45, 58 + rnd() * 9 + kl * (kl < 0 ? .7 : .12))), P = { id, num, ko: L + "." + NAMES[k], en: L + ". " + ENAMES[k], pos: [pos], o, fl: pos === "GK" ? "" : fl, b: yr + "-0" + ri(1, 9) + "-1" + ri(0, 9), c };
-  G.ng[id] = P; PL[id] = P; IDS.push(id); sqNew(); const kid = c === G.me ? stE("kid", "yo") : 0; P.o = o + Math.round(kid / 3); G.P[id] = fresh(c, P.o, Math.min(94, Math.max(P.o + 3, o + 8 + rnd() * rnd() * (kl < 0 ? 20 : 24) + kid))); return id;
+  G.ng[id] = P; PL[id] = P; IDS.push(id); sqNew(); const kid = c === G.me ? stE("kid", "yo") + facY() : 0; P.o = o + Math.round(kid / 3); G.P[id] = fresh(c, P.o, Math.min(94, Math.max(P.o + 3, o + 8 + rnd() * rnd() * (kl < 0 ? 20 : 24) + kid))); return id;
 }
 function nextSeason(club) {
-  if (G.tv) tvEnd(); const back = lnEnd(true);                                          // 임대가 모두 끝나고 원래 팀으로 돌아간다
+  if (G.tv) tvEnd(); bdPay(1); const tg0 = target(), back = lnEnd(true);                                          // 임대가 모두 끝나고 원래 팀으로 돌아간다
   const T = table(), rk = rankOf(G.me), old = G.me, k0 = myD(), e = G.tv && G.tv.e, down = e ? e.dn[0] : T.slice(17).map(t => t.c), up = e ? e.up[1] : ALL.filter(c => !G.lg.includes(c)), eq = euNext(); G.hist.push({ s: G.season, k: k0, c: old, rk, pts: T[rk - 1].pts, ch: T[0].c, tr: (G.tro || []).filter(x => x.s === G.season && x.c === old).map(x => x.k) });
-  down.forEach((d, i) => { const k = Object.keys(G.map).find(x => G.map[x] === d) || d; G.map[k] = up[i]; }); if (!e) G.lg = [...G.lg.filter(c => !down.includes(c)), ...up]; const gm = 1 + (stE("gr", "co") - 1) / 2, gk = 1 + (stE("gkg", "gk") - 1) / 2; if (club) { G.me = club; G.tac = null; G.mg = 0; }
+  down.forEach((d, i) => { const k = Object.keys(G.map).find(x => G.map[x] === d) || d; G.map[k] = up[i]; }); if (!e) G.lg = [...G.lg.filter(c => !down.includes(c)), ...up]; const fg = 1 + (facG() - 1) / 2, gm = (1 + (stE("gr", "co") - 1) / 2) * fg, gk = (1 + (stE("gkg", "gk") - 1) / 2) * fg; if (club) { G.me = club; G.tac = null; G.mg = 0; }
   if (e) tvMove(G.me); else tvOpen(down); const mvd = club ? 0 : e ? G.tv.mv[old] || 0 : down.includes(old) ? -1 : 0;
   const ages = {}, was = club ? {} : Object.fromEntries(squadOf(old).map(id => [id, G.P[id].o])); IDS.forEach(id => { ages[id] = age(id); });
   IDS.forEach(id => {                                                 // 나이에 따른 성장과 하락
@@ -802,7 +804,7 @@ function nextSeason(club) {
   if (club) stMove(club); const kids = []; dvLive().forEach(c => { for (let k = 0; k < (c === G.me || !tierOf(c) ? 2 : 1); k++) { const id = newKid(c); if (c === G.me) kids.push(id); } });
   tvLinkP(); const deals = tvSummer(); dvLive().forEach(c => { while (squadOf(c).filter(isGK).length < 2) { if (tierOf(c)) newMan(c, "GK", wantPw(c) - 3, ri(20, 30)); else { const id = newKid(c); PL[id].pos = ["GK"]; PL[id].fl = ""; } } if (c !== G.me) tvTrim(c, ages); while (squadOf(c).length < 21) if (tierOf(c) && c !== G.me) newMan(c, needPos(c), wantPw(c) - 3 + nrm() * 1.5, ri(19, 30)); else newKid(c); });
   G.season++; G.day = yr("2026-08-22"); G.r = 0; G.res = []; G.base = null; G.coh = {}; tvStart(); G.neg = {}; G.wn = {}; G.offers = []; G.inbox = []; G.note = null; G.promise = null; G.tgt = clamp(Math.round(club ? CLUBS[G.me].tgt : (CLUBS[G.me].tgt * 1.3 + rk * .7) / 2), 1, 17); if (!myD() && mvd > 0) G.tgt = 17; if (myD()) G.tgt = tvGoal(mvd, club);
-  const B = CLUBS[G.me].bud, nb = club ? B * .8 : G.bud * .5 + B * (rk <= 4 && !k0 ? 1.4 : 1) + (mvd < 0 && !k0 ? 8 : 0); G.bud = nb >= 10 ? Math.round(nb) : r1(nb); G.conf = club ? 60 : clamp(G.conf + mvd * 15, 45, 80); PWK = ""; TBLK = ""; setBase(); newCups(eq); if (!G.tac) G.tac = newTac(G.me, 40); fixXI(); stSeason(); const ec = euOf(G.me);
+  const B = CLUBS[G.me].bud, nb = club ? B * .8 : G.bud * .5 + B * (rk <= 4 && !k0 ? 1.4 : 1) + (mvd < 0 && !k0 ? 8 : 0); G.bud = nb >= 10 ? Math.round(nb) : r1(nb); G.conf = club ? 60 : clamp(G.conf + mvd * 15, 45, 80); bdYear(old, mvd, rk, tg0); PWK = ""; TBLK = ""; setBase(); newCups(eq); if (!G.tac) G.tac = newTac(G.me, 40); fixXI(); stSeason(); const ec = euOf(G.me);
   mail("info", "유스 팀 승격", `${kids.map(id => `${PL[id].ko}(${POS_KO[PL[id].pos[0]]}, 능력 ${G.P[id].o})`).join(", ")} 선수가 1군에 합류했습니다.`); if (bye.length) mail("info", "은퇴 소식", `${bye.join(", ")} 선수가 유니폼을 벗었습니다.`);
   mail("news", "승격과 강등", e ? tvNews(e) : `${down.map(c => CLUBS[c].s).join(", ")} 강등. ${up.map(c => CLUBS[c].s).join(", ")} 승격.`); if (!e) mail("info", "잉글랜드 1~4부 리그가 모두 열렸습니다", "이번 시즌부터 92개 구단이 네 리그에서 승격과 강등을 겨룹니다. 대회 탭에서 다른 리그의 순위도 볼 수 있습니다."); if (deals.length) mail("news", "여름 이적시장 소식", tvDeals(deals)); if (mvd < 0) mail("info", "핵심 선수를 노리는 팀이 많습니다", "강등된 팀의 좋은 선수에게는 여름에 이적 제안이 몰립니다. 팔아서 새 팀을 꾸릴지, 지켜서 바로 올라갈지 정하세요."); mail("board", "새 시즌이 시작됩니다", `이번 시즌 목표는 "${goalText()}"입니다. 이적 예산은 ${money(G.bud)}입니다.`); if (ec) mail("cup", `${CN[ec]} 진출`, `${eq.why[G.me] || "지난 시즌 성적"}으로 이번 시즌 ${CN[ec]}에 나갑니다. 리그 페이즈에서 ${ec === "CO" ? 6 : 8}경기를 치르고, 24위 안에 들면 다음 단계로 올라갑니다.`); stSummer(was); if (!club && back.length) mail("info", "임대가 끝났습니다", back.join(" ")); mail("info", "새 스태프 후보", "선수단 탭의 스태프에서 코치를 바꿀 수 있습니다. 역할마다 한 시즌에 한 번입니다."); stAsk(); drawMail("LC", "R2"); if (club) scMove(); else scSeason(); fixXI();
 }
@@ -920,7 +922,7 @@ function restTo(d) {
   IDS.forEach(id => {
     const p = G.P[id], plus = (PL[id].fl.includes("E") ? .3 : 0) - (age(id) >= 32 ? .2 : 0); for (let i = 0; i < n && p.cd < 100; i++) p.cd = Math.min(100, p.cd + 3.7 + Math.max(0, 88 - p.cd) * .09 + plus);      // 많이 지쳤을수록 빨리 회복된다
     if (p.inj) { p.inj = Math.max(0, p.inj - n); if (!p.inj && p.c === G.me) BACK.push(id); }
-    else if (rnd() < (.0055 + Math.max(0, 70 - p.cd) * .0004) * (p.c === G.me ? stE("injP", "dr") : 1) * Math.min(n, 14) / 6.5) { p.inj = injLen(); if (p.c === G.me) { const b = p.inj, c = G.stf.c; p.inj = Math.max(3, Math.round(b * stE("inj", "dr"))); c.ic++; c.ds += p.inj; c.db += b; } if (p.c === G.me) mail("inj", `${PL[id].ko} 훈련 중 부상`, `${jo(PL[id].ko, "은", "는")} 약 ${injT(p.inj)} 동안 나설 수 없습니다.`); }
+    else if (rnd() < (.0055 + Math.max(0, 70 - p.cd) * .0004) * (p.c === G.me ? stE("injP", "dr") * facI() : 1) * Math.min(n, 14) / 6.5) { p.inj = injLen(); if (p.c === G.me) { const b = p.inj, c = G.stf.c; p.inj = Math.max(3, Math.round(b * stE("inj", "dr"))); c.ic++; c.ds += p.inj; c.db += b; } if (p.c === G.me) mail("inj", `${PL[id].ko} 훈련 중 부상`, `${jo(PL[id].ko, "은", "는")} 약 ${injT(p.inj)} 동안 나설 수 없습니다.`); }
   });
 }
 const injT = d => d < 7 ? d + "일" : Math.round(d / 7) + "주";
@@ -1078,7 +1080,7 @@ const SEF = {
 const stLv = k => G.stf && G.stf.s[k] ? G.stf.s[k].l : 3, stE = (e, k) => SEF[e][stLv(k)], r1 = v => Math.round(v * 10) / 10;
 /* 아래 리그일수록 스태프 연봉과 예산이 작다. 구단 크기(어떤 코치로 시작할지)는 같은 리그 안에서 비교한다 */
 const SWF = [1, .5, .25, .15], swF = () => SWF[myD()], r2 = v => v < 1 ? Math.round(v * 100) / 100 : r1(v), stSize = c => { const k = G.tv ? tierOf(c) : 0; if (!k) return CLUBS[c].bud; const i = G.tv.d[k].slice().sort((a, b) => CLUBS[b].rep - CLUBS[a].rep).indexOf(c); return i < 5 ? 46 : i < 14 ? 30 : 20; };
-const stBud = (c = G.me) => r2((14.1 + stSize(c) * .18) * swF()), stPay = () => r2(sum(STK.map(k => G.stf.s[k].w)) + (G.sc ? sum(G.sc.s.map(x => x.w)) : 0));      // 코치와 스카우트의 연봉 합계
+const stBud = (c = G.me) => r2((14.1 + stSize(c) * .18) * swF() * (1 + (fcOf(c).sb || 0))), stPay = () => r2(sum(STK.map(k => G.stf.s[k].w)) + (G.sc ? sum(G.sc.s.map(x => x.w)) : 0));      // 코치와 스카우트의 연봉 합계
 const stMan = (seed, l, w) => { const h = hash(seed), g = hash(seed + "성"); return { n: "ABCDEGHJKLMNRST"[h % 15] + "." + NAMES[g % NAMES.length], l, w: r2(w == null ? SPAY[l] : w) }; };
 const stZero = () => ({ gr: 0, gb: 0, ic: 0, ds: 0, db: 0, fe: 0, fb: 0, fn: 0, sf: 0, sa: 0, sv: 0, st: 0, gg: 0, gh: 0, bs: 0, ss: 0 });      // sf·sa 세트피스 득점·실점, sv·st 선방·유효슈팅, gg·gh 골키퍼 성장(실제·보통), bs·ss 아낀 이적료·더 받은 이적료
 const stSnap = () => Object.fromEntries(squadOf(G.me).map(id => [id, Math.round(G.P[id].o * 100) / 100]));
@@ -1115,7 +1117,7 @@ function stSummer(was) {
 /* 매달 첫 경기 전에 오는 보고서: 누가 얼마나 자랐는지, 다친 선수는 언제 돌아오는지 */
 function stMonth() {
   const s = G.stf, m = (G.day || "").slice(0, 7); if (!s || s.m === m) return; s.m = m; const up = stUp(3), hurt = squadOf(G.me).filter(id => G.P[id].inj).sort((a, b) => G.P[a].inj - G.P[b].inj);
-  lnMonth(); mail("info", "코치진 월간 보고", `${up.length ? `이번 시즌 가장 많이 자란 선수: ${up.map(([id, v]) => `${PL[id].ko} +${v}`).join(", ")}.` : "아직 경기에서 눈에 띄게 자란 선수는 없습니다."} ${hurt.length ? `부상자는 ${hurt.length}명이고, ${jo(PL[hurt[0]].ko, "이", "가")} 약 ${injT(G.P[hurt[0]].inj)} 뒤 가장 먼저 돌아옵니다.` : "부상자는 없습니다."}`);
+  lnMonth(); bdPay(); mail("info", "코치진 월간 보고", `${up.length ? `이번 시즌 가장 많이 자란 선수: ${up.map(([id, v]) => `${PL[id].ko} +${v}`).join(", ")}.` : "아직 경기에서 눈에 띄게 자란 선수는 없습니다."} ${hurt.length ? `부상자는 ${hurt.length}명이고, ${jo(PL[hurt[0]].ko, "이", "가")} 약 ${injT(G.P[hurt[0]].inj)} 뒤 가장 먼저 돌아옵니다.` : "부상자는 없습니다."}`);
 }
 /* 저장 파일에서 읽은 코치진 확인. 없거나 망가졌으면 null */
 function stClean(x) {
@@ -1660,6 +1662,111 @@ function tagClean(g) {
   const A = v => Array.isArray(v) ? v : [], ids = v => [...new Set(A(v).map(String))].filter(id => { try { return !!vNeed(id); } catch { return false; } }); g.sl = ids(g.sl).slice(0, SLMAX); const wn = {}, sn = {};
   for (const id in g.wn || {}) if (G.P[id] && G.P[id].c === g.me) { const L = A(g.wn[id]).filter(c => CLUBS[c]).slice(0, 3); if (L.length) wn[id] = L; } g.sl.forEach(id => { const o = A((g.sn || {})[id]); if (CLUBS[o[0]]) sn[id] = [o[0], String(o[1]).slice(0, 6), +o[2] & 3, o[3] ? 1 : 0]; }); g.wn = wn; g.sn = sn;
 }
+/* =====================================================================
+   이사회 요청: 이적 자금 증액, 경기장 증축, 훈련·유스 시설, 스태프 예산, 목표 낮추기
+   G.bd = { d 마지막 요청 날짜, n { 요청: 다시 말할 수 있는 날 }, ok { 요청: 이번 시즌 승낙 횟수 }, no 이번 시즌 거절 횟수,
+            p [공사 { k, v, c 구단, d 완공일, s 시작일 }], cd 조건부 제안 { k, i, tg }, inc 아직 넘기지 않은 관중 수입, tot 이번 시즌 관중 수입 }
+   G.fc = { 구단: { cap 늘어난 좌석, tr 훈련 시설, yo 유스 시설 (처음보다 오른 단계), sb 스태프 예산 배율, fan 늘어난 팬, due 다음 시즌에 갚을 공사비 } }
+   ===================================================================== */
+const CAP0 = {}; SEAT.split("|").forEach(x => { const [k, c, a] = x.split(" "); CAP0[CLUBS["@" + k] ? "@" + k : k] = [+c, +a]; });
+const fcOf = c => G.fc && G.fc[c] || {}, fcSet = c => (G.fc = G.fc || {}, G.fc[c] = G.fc[c] || {}), cap0 = c => CAP0[c] ? CAP0[c][0] : CLUBS[c].cap || 5000, capOf = c => cap0(c) + (fcOf(c).cap || 0);
+/* 경기장을 찾고 싶어 하는 팬의 수: 실제 평균 관중에서 출발해 순위, 승격과 강등, 쌓인 인기에 따라 달라진다. 이미 꽉 차는 구단은 표를 못 구한 팬이 더 있다고 본다 */
+function fansOf(c) {
+  const a = CAP0[c] ? CAP0[c][1] : cap0(c), b = !CAP0[c] ? a * clamp(1.05 + (RP0[c].rep - 65) * .015, 1.05, 1.45) : a / cap0(c) > .94 ? a * 1.2 : a, k0 = Math.max(0, SD.findIndex(L => L.includes(c))), k = G.tv ? tierOf(c) : 0, N = DV[k > 3 ? 3 : k].N, t = c === G.me ? target() : N / 2;
+  return Math.round(b * clamp(1 + (G.r > 4 ? clamp((t - rankOf(c)) / N * .4, -.14, .16) : 0) + (k0 > k ? (k0 - k) * .22 : (k0 - k) * .13) + (fcOf(c).fan || 0), .45, 2.6) / 10) * 10;
+}
+const crowd = c => Math.min(capOf(c), fansOf(c)), fillOf = c => crowd(c) / capOf(c);
+/* 시설의 별: 구단 크기로 정한 처음 단계에 개선한 만큼 더한다. 효과는 개선한 단계에만 붙는다 */
+const facB = c => clamp(Math.round((RP0[c].rep - 48) / 9), 1, 5), facL = (c, k) => clamp(facB(c) + (fcOf(c)[k] || 0), 1, 5), facUp = k => G.me && fcOf(G.me)[k] || 0;
+const facG = () => 1 + .08 * facUp("tr"), facI = () => 1 - .05 * facUp("tr"), facY = () => 1.6 * facUp("yo");      // 훈련 시설: 성장과 훈련 부상, 유스 시설: 신인 잠재력
+/* 늘어난 좌석에 앉은 관중 한 경기 수입 가운데 이적 예산으로 오는 몫 (백만 파운드) */
+const TIX = [50, 28, 22, 18], tix = (c, seats) => seats * TIX[Math.min(3, G.tv ? tierOf(c) : 0)] * .5 / 1e6;
+const gateOf = (c, add = 0) => { const f = fansOf(c), a = Math.min(capOf(c) + add, f) - Math.min(capOf(c), f); return tix(c, a); };      // 좌석을 add만큼 늘렸을 때 한 경기에 더 버는 돈
+
+/* ---------- 요청 목록 ---------- */
+const BDK = {
+  fund: { t: "이적 자금 증액", s: "선수를 살 돈을 더 받습니다.", o: [["조금", .15], ["보통", .3], ["많이", .6]] },
+  stad: { t: "경기장 증축", s: "관중석을 늘려 홈 경기 수입을 키웁니다.", o: [["소규모", .06, 75], ["중규모", .15, 180], ["대규모", .3, 330]] },
+  tr: { t: "훈련 시설 개선", s: "선수가 더 빨리 자라고 훈련 중에 덜 다칩니다.", o: [["한 단계", 1, 150]] },
+  yo: { t: "유스 시설 개선", s: "여름마다 올라오는 신인의 잠재력이 높아집니다.", o: [["한 단계", 1, 150]] },
+  staff: { t: "스태프 예산 증액", s: "더 좋은 코치와 스카우트를 고용할 수 있습니다.", o: [["15% 증액", .15]] },
+  goal: { t: "시즌 목표 낮추기", s: "이번 시즌에 이사회가 바라는 성적을 낮춥니다.", o: [["한 단계", 1]] }
+};
+const TGS = [[1, 2, 5, 8, 10, 15, 17]], tgSteps = (k = myD()) => k ? [DV[k].up, DV[k].po[1], 12, DV[k].N - DV[k].dn] : TGS[0];
+/* 목표를 한 단계 옮긴 순위. d: 1 낮추기, -1 높이기. 더 옮길 수 없으면 0 */
+function tgStep(d) { const S = tgSteps(), t = target(); return d > 0 ? S.find(x => x > t) || 0 : S.slice().reverse().find(x => x < t) || 0; }
+const bdAmt = i => { const v = CLUBS[G.me].bud * BDK.fund.o[i][1]; return v >= 5 ? Math.round(v) : Math.max(.1, r1(v)); }, bdSeats = i => Math.max(200, Math.round(cap0(G.me) * BDK.stad.o[i][1] / 100) * 100), bdCost = i => r1(bdSeats(i) * [6500, 4500, 3200, 2600][Math.min(3, myD())] / 1e6), bdDue = i => r2(bdCost(i) * .08);      // 공사비의 8%는 다음 시즌 이적 예산에서 나간다
+const bdRun = k => (G.bd.p || []).find(p => p.k === k && p.c === G.me);
+/* 지금은 말을 꺼낼 수 없는 이유 (없으면 빈 글자) */
+function bdNo(k) {
+  const B = G.bd; if (seasonOver()) return "시즌이 끝났습니다. 다음 시즌에 요청하세요."; if (bdRun(k)) return `공사 중입니다. ${mdK(bdRun(k).d)} 완공 예정입니다.`; if (B.n[k] && B.n[k] > G.day) return B.ok[k] ? `이미 들어준 요청입니다. ${B.n[k] > "9" ? "다음 시즌에" : mdK(B.n[k]) + " 이후에"} 다시 말할 수 있습니다.` : `얼마 전에 거절했습니다. ${mdK(B.n[k])} 이후에 다시 말할 수 있습니다.`;
+  if ((k === "tr" || k === "yo") && facL(G.me, k) > 4) return "이미 최고 수준입니다."; if (k === "staff" && (fcOf(G.me).sb || 0) > .44) return "스태프 예산이 이미 최대로 늘었습니다."; if (k === "goal" && !tgStep(1)) return "이미 가장 낮은 목표입니다."; if (k === "goal" && G.r > nR() * .75) return "시즌이 얼마 남지 않아 목표를 바꾸지 않습니다."; return B.d === G.day ? "이번 주에는 이미 이사회를 만났습니다." : "";
+}
+const mdK = d => `${d.slice(0, 4) === G.day.slice(0, 4) ? "" : d.slice(0, 4) + "년 "}${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
+/* 승낙 가능성과 그 이유 */
+function bdOdds(k, i = 0) {
+  const W = [], a = (v, t) => { if (v) W.push([v, t]); return v; }, rk = rankOf(G.me), t = target(), N = dvOf().N, c = G.conf; let p = .5;
+  p += a((c - 55) * .011, c >= 70 ? "감독에 대한 신뢰가 두텁습니다." : c >= 55 ? "감독을 믿고 있습니다." : c >= 40 ? "신뢰도가 충분히 높지 않습니다." : "신뢰도가 낮습니다."); if (G.r > 4 && k !== "goal") p += a(clamp((t - rk) / N * 1.2, -.28, .22), rk < t ? `목표보다 높은 ${rk}위입니다.` : `목표에 못 미치는 ${rk}위입니다.`);
+  const got = Object.entries(G.bd.ok).filter(([x]) => x !== "goal").reduce((s, x) => s + x[1], 0); if (got) p += a(-.14 * got, "이번 시즌에 이미 다른 요청을 들어줬습니다."); if (G.bd.no > 1) p += a(-.05 * (G.bd.no - 1), "거절한 요청이 많아 피로감을 느낍니다.");
+  if (k === "fund") { p += a([.04, -.16, -.42][i], ["큰 부담이 없는 금액입니다.", "적지 않은 금액입니다.", "구단 살림에 무리가 되는 금액입니다."][i]); const B = CLUBS[G.me].bud; if (G.bud > B * .9) p += a(-.3, "아직 쓰지 않은 이적 예산이 많습니다."); else if (G.bud < B * .3) p += a(.1, "남은 이적 예산이 적습니다."); }
+  if (k === "stad") { const f = fillOf(G.me), full = fansOf(G.me) / (capOf(G.me) + bdSeats(i)); p += f < .9 ? a(-.5, `관중석이 ${Math.round(f * 100)}%만 차서 늘릴 이유가 부족합니다.`) : a(f > .985 ? .16 : .04, `관중석이 ${Math.round(f * 100)}% 찹니다.`); p += a([.06, -.05, -.2][i], ["부담이 크지 않은 공사입니다.", "공사비가 적지 않습니다.", "공사비가 매우 큽니다."][i]); if (f >= .9 && full < .88) p += a(-.22, "늘린 자리를 다 채우기 어려워 보입니다."); }
+  if (k === "tr" || k === "yo") p += a([0, .1, .04, -.03, -.12, -.5][facL(G.me, k)], facL(G.me, k) < 3 ? "시설이 낡아 필요성을 알고 있습니다." : "시설이 이미 좋은 편입니다.");
+  if (k === "staff") { const u = stPay() / stBud(); p += u < .85 ? a(-.28, "지금 스태프 예산도 다 쓰지 않았습니다.") : a(.08, "지금 스태프 예산을 거의 다 썼습니다."); }
+  if (k === "goal") p += rk > t + 1 && G.r > 4 ? a(.22, `지금 ${rk}위라 목표가 버거워 보입니다.`) : a(-.38, "지금 목표를 이룰 수 있다고 봅니다.");
+  return { p: clamp(p, .02, .96), W: W.filter(x => Math.abs(x[0]) >= .03).sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])).slice(0, 4) };
+}
+const bdLv = p => p >= .72 ? ["높음", 1] : p >= .45 ? ["보통", 0] : p >= .2 ? ["낮음", -1] : ["거의 없음", -1];
+/* 효과를 한 줄로 */
+function bdEff(k, i = 0) {
+  if (k === "fund") return `이적 예산이 ${money(bdAmt(i))} 늘어납니다.`; if (k === "stad") { const n = bdSeats(i), g = gateOf(G.me, n) * (DV[Math.min(3, myD())].N - 1); return `${n.toLocaleString()}석을 늘려 ${(capOf(G.me) + n).toLocaleString()}석이 됩니다. 공사는 약 ${Math.round(BDK.stad.o[i][2] / 30)}개월 걸립니다. ${g >= .05 ? `지금 인기라면 한 시즌에 이적 예산이 약 ${mon2(g)} 더 들어옵니다.` : "지금 관중 수로는 수입이 거의 늘지 않습니다."} 공사비 ${money(bdCost(i))} 가운데 ${mon2(bdDue(i))}는 다음 시즌 이적 예산에서 나갑니다.`; }
+  if (k === "tr") return `별 ${facL(G.me, "tr")}개에서 ${facL(G.me, "tr") + 1}개로 올립니다. 선수 성장이 8% 빨라지고 훈련 중 부상이 5% 줄어듭니다. 공사는 약 5개월 걸립니다.`; if (k === "yo") return `별 ${facL(G.me, "yo")}개에서 ${facL(G.me, "yo") + 1}개로 올립니다. 신인의 잠재력이 평균 1.6 높아집니다. 공사는 약 5개월 걸립니다.`;
+  if (k === "staff") return `스태프 예산이 £${(stBud() * .15 / (1 + (fcOf(G.me).sb || 0))).toFixed(stBud() < 5 ? 2 : 1)}m 늘어납니다. 이 구단에 있는 동안 계속됩니다.`; return `목표가 "${goalText()}"에서 "${goalLabel(tgStep(1))}"로 바뀝니다. 대신 신뢰도가 5 떨어집니다.`;
+}
+const mon2 = v => v < 1 ? `£${Math.max(.01, Math.round(v * 100) / 100)}m` : money(v);
+
+/* ---------- 요청하기 ---------- */
+/* 결과: ok 1 승낙, 0 거절, 2 조건부(목표를 높이면 승낙). 같은 날 다시 열어도 답은 같다 */
+function bdAsk(k, i = 0) {
+  const B = G.bd; if (!BDK[k] || !BDK[k].o[i] || bdNo(k)) return null; const { p, W } = bdOdds(k, i), u = hash([G.sv, G.season, G.day, G.r, k, "이사회"].join("/")) % 1000 / 1000, up = tgStep(-1); B.d = G.day;
+  if (u < p) { bdDo(k, i); return { ok: 1, t: bdYes(k, i) }; }
+  if (u < p + .22 && up && (k === "fund" || k === "stad" || k === "tr" || k === "yo") && G.r < nR() * .7) { B.cd = { k, i, tg: up }; return { ok: 2, t: `목표를 "${goalLabel(up)}"로 높인다면 받아들이겠다고 합니다.` }; }
+  return bdRef(k, W);
+}
+function bdRef(k, W) { const B = G.bd, bad = (W.find(x => x[0] < 0) || [0, "지금은 때가 아니라고 합니다."])[1]; B.no++; B.n[k] = dPlus(G.day, 56); const d = B.no > 2 ? 3 : 1; G.conf = Math.max(Math.min(G.conf, 9), G.conf - d); mail("board", `거절: ${BDK[k].t}`, `이사회가 요청을 거절했습니다. ${bad} 8주 뒤에 다시 말할 수 있습니다.`); return { ok: 0, t: bad, d }; }
+/* 조건부 제안에 답하기 */
+function bdCond(yes) { const B = G.bd, c = B.cd; B.cd = null; if (!c) return null; if (!yes) { B.n[c.k] = dPlus(G.day, 28); return { ok: 0, t: "조건을 받아들이지 않았습니다. 4주 뒤에 다시 말할 수 있습니다.", d: 0 }; } G.tgt = c.tg; bdDo(c.k, c.i); return { ok: 1, t: `${bdYes(c.k, c.i)} 새 목표는 "${goalText()}"입니다.` }; }
+const bdYes = (k, i) => k === "fund" ? `이적 예산이 ${money(bdAmt(i))} 늘었습니다.` : k === "staff" ? "스태프 예산이 늘었습니다. 선수단 탭의 스태프에서 확인하세요." : k === "goal" ? `이번 시즌 목표가 "${goalText()}"로 바뀌었습니다.` : `공사를 시작합니다. ${mdK(bdRun(k).d)} 완공 예정입니다.`;
+function bdDo(k, i) {
+  const B = G.bd, f = fcSet(G.me); B.ok[k] = (B.ok[k] || 0) + 1; B.n[k] = k === "fund" ? dPlus(G.day, 120) : "9999-12-31";
+  if (k === "fund") { G.bud = r1(G.bud + bdAmt(i)); if (G.bud >= 10) G.bud = Math.round(G.bud * 10) / 10; } if (k === "staff") f.sb = r2((f.sb || 0) + .15); if (k === "goal") { G.tgt = tgStep(1); G.conf = Math.max(Math.min(G.conf, 9), G.conf - 5); }
+  if (k === "stad" || k === "tr" || k === "yo") { B.p.push({ k, v: k === "stad" ? bdSeats(i) : 1, c: G.me, s: G.day, d: dPlus(G.day, BDK[k].o[i][2]) }); if (k === "stad") f.due = r2((f.due || 0) + bdDue(i)); }
+  mail("board", `승낙: ${BDK[k].t}`, bdYes(k, i));
+}
+
+/* ---------- 시간이 흐를 때 ---------- */
+/* 완공된 공사를 반영한다 (다른 팀으로 옮긴 뒤에도 예전 구단의 공사는 끝난다) */
+function bdTick() {
+  const B = G.bd; if (!B) return; B.p = B.p.filter(p => {
+    if (p.d > G.day) return true; const f = fcSet(p.c); f[p.k === "stad" ? "cap" : p.k] = (f[p.k === "stad" ? "cap" : p.k] || 0) + p.v; if (p.c !== G.me) return false;
+    if (p.k === "stad") { G.conf = clamp(G.conf + 2, 0, 100); mail("board", "경기장 증축 완공", `${CLUBS[G.me].st}의 관중석이 ${p.v.toLocaleString()}석 늘어 ${capOf(G.me).toLocaleString()}석이 됐습니다. 새 자리의 수입이 매달 이적 예산에 더해집니다.`); } else mail("board", `${p.k === "tr" ? "훈련" : "유스"} 시설 완공`, `${p.k === "tr" ? "훈련" : "유스"} 시설이 별 ${facL(G.me, p.k)}개가 됐습니다. ${p.k === "tr" ? "선수들이 더 빨리 자랍니다." : "다음 여름부터 더 좋은 신인이 올라옵니다."}`); return false;
+  });
+}
+/* 홈 경기 관중 수입: 늘린 좌석에 앉은 만큼만 더해진다 (원래 좌석의 수입은 기본 예산에 들어 있다) */
+function bdGate(M) { const B = G.bd; if (!B || M.my !== 0 || M.nt) return; const x = tix(G.me, Math.max(0, crowd(G.me) - Math.min(cap0(G.me), fansOf(G.me)))); B.inc += x; B.tot += x; }
+function bdPay(quiet) { const B = G.bd; if (!B || B.inc < .05) return; const v = r2(B.inc); B.inc = 0; G.bud = r2(G.bud + v); if (!quiet) mail("board", "늘어난 관중 수입", `지난달 새 관중석에서 들어온 ${mon2(v)}가 이적 예산에 더해졌습니다.`); }
+/* 시즌이 바뀔 때. mvd: 승격 1, 강등 -1 */
+function bdYear(old, mvd, rk, tg) {
+  const B = G.bd, f = fcSet(old); f.fan = Math.round(clamp((f.fan || 0) + (mvd > 0 ? .06 : mvd < 0 ? -.06 : 0) + clamp((tg - rk) * .008, -.05, .06), -.3, .8) * 1000) / 1000; let out = 0; if (old === G.me && f.due) { out = f.due; G.bud = Math.max(0, r1(G.bud - f.due)); } delete f.due;
+  G.bd = { ...bdNew(), p: B.p, inc: 0 }; bdTick(); if (out) mail("board", "경기장 공사비", `지난 시즌에 시작한 증축 공사비 ${mon2(out)}를 이적 예산에서 냈습니다.`);
+}
+const bdNew = () => ({ d: "", n: {}, ok: {}, no: 0, p: [], cd: null, inc: 0, tot: 0 });
+/* 저장 파일 확인 */
+function bdClean(g) {
+  const n = (v, d = 0) => Number.isFinite(+v) ? +v : d, D = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : "", x = g.bd && typeof g.bd === "object" ? g.bd : {}, r = bdNew(), fc = {}; r.d = D(x.d); r.no = clamp(n(x.no), 0, 99); r.inc = clamp(n(x.inc), 0, 50); r.tot = clamp(n(x.tot), 0, 99);
+  for (const k in BDK) { if (x.n && D(x.n[k])) r.n[k] = x.n[k]; if (x.ok && n(x.ok[k]) > 0) r.ok[k] = n(x.ok[k]); } (Array.isArray(x.p) ? x.p : []).forEach(p => { if (p && ["stad", "tr", "yo"].includes(p.k) && CLUBS[p.c] && D(p.d)) r.p.push({ k: p.k, v: p.k === "stad" ? clamp(n(p.v), 0, 60000) : 1, c: p.c, s: D(p.s) || g.day, d: p.d }); });
+  if (x.cd && BDK[x.cd.k] && BDK[x.cd.k].o[x.cd.i] && n(x.cd.tg) > 0) r.cd = { k: x.cd.k, i: n(x.cd.i), tg: n(x.cd.tg) };
+  for (const c in g.fc || {}) if (RP0[c]) { const f = g.fc[c], z = {}; [["cap", 0, 99000], ["tr", 0, 4], ["yo", 0, 4], ["sb", 0, .6], ["fan", -.3, .8], ["due", 0, 99]].forEach(([k, a, b]) => { if (n(f[k])) z[k] = clamp(n(f[k]), a, b); }); if (Object.keys(z).length) fc[c] = z; } g.bd = r; g.fc = fc;
+}
 </script>
 <script>
 /* =====================================================================
@@ -1697,7 +1804,7 @@ function unpack(g) {
   const P = {}; IDS.forEach(id => { const a = g.P[id], q = PL[id]; if (a && !Array.isArray(a)) { P[id] = a; return; } P[id] = a ? { c: CLUBS[a[0]] ? a[0] : q.c, o: num(a[1], q.o), pt: num(a[2], q.o), cd: num(a[3], 90), mo: num(a[4], 62), inj: num(a[5], 0), sus: num(a[6], 0), y: num(a[7], 0), ap: num(a[8], 0), g: num(a[9], 0), a: num(a[10], 0), rs: num(a[11], 0), fr: (a[12] || []).map(Number), st: num(a[13], 0), lst: num(a[14], 0), mv: num(a[15], 0), k: [num(a[16], 0), num(a[17], 0), num(a[18], 0)] } : fresh(q.c, q.o, q.o); });
   g.P = P; sqNew(); g.ln = lnClean(g.ln); g.xs = xsClean(g.xs); const old6 = g.stf && g.stf.s && !g.stf.s.se; g.stf = stClean(g.stf); const noSt = !g.stf; if (noSt) stInit(g.me, 1);      // 코치진이 없던 예전 저장은 전원 별 3개로 시작
   if (g.repot) { delete g.repot; IDS.forEach(id => { P[id].pt = Math.max(P[id].o, potOf(PL[id].o, age(id), hash(id))); }); }
-  g.inbox = (g.inbox || []).map(m => ({ ...m, d: /^\d{4}-\d\d-\d\d$/.test(m.d) ? m.d : "" })); g.tro = (g.tro || []).filter(x => CLUBS[x.c] && CN[x.k]).map(x => ({ s: num(x.s, 1), c: x.c, k: x.k })); if (!/^\d{4}-\d\d-\d\d$/.test(g.day)) g.day = ""; g.cp = cleanCp(g.cp || {}); if (!g.day || !cpOK(g.cp)) addCups(); const noSc = !(g.sc = scClean(g.sc)); calFix(); tagClean(g); if (noSc) { scInit(0); mail("info", "스카우트가 합류했습니다", "이적 탭의 스카우트에서 세계 8개 지역에 스카우트를 보낼 수 있습니다. 선수의 잠재력을 가리고 하는 방식도 그곳에서 켤 수 있습니다."); } if (noSt) mail("info", "코치진이 생겼습니다", "선수단 탭 위쪽의 스태프에서 코치들을 확인하고 바꿀 수 있습니다. 지금은 모두 별 3개(보통)입니다."); else if (old6) mail("info", "새 코치 5명이 합류했습니다", "세트피스 코치, 골키퍼 코치, 심리 코치, 단장, 임대 매니저입니다. 모두 별 3개(보통)이고 스태프 예산도 그만큼 늘었습니다. 이적 탭에서는 임대를 할 수 있습니다."); return g;
+  g.inbox = (g.inbox || []).map(m => ({ ...m, d: /^\d{4}-\d\d-\d\d$/.test(m.d) ? m.d : "" })); g.tro = (g.tro || []).filter(x => CLUBS[x.c] && CN[x.k]).map(x => ({ s: num(x.s, 1), c: x.c, k: x.k })); if (!/^\d{4}-\d\d-\d\d$/.test(g.day)) g.day = ""; g.cp = cleanCp(g.cp || {}); if (!g.day || !cpOK(g.cp)) addCups(); const noSc = !(g.sc = scClean(g.sc)); calFix(); tagClean(g); bdClean(g); if (noSc) { scInit(0); mail("info", "스카우트가 합류했습니다", "이적 탭의 스카우트에서 세계 8개 지역에 스카우트를 보낼 수 있습니다. 선수의 잠재력을 가리고 하는 방식도 그곳에서 켤 수 있습니다."); } if (noSt) mail("info", "코치진이 생겼습니다", "선수단 탭 위쪽의 스태프에서 코치들을 확인하고 바꿀 수 있습니다. 지금은 모두 별 3개(보통)입니다."); else if (old6) mail("info", "새 코치 5명이 합류했습니다", "세트피스 코치, 골키퍼 코치, 심리 코치, 단장, 임대 매니저입니다. 모두 별 3개(보통)이고 스태프 예산도 그만큼 늘었습니다. 이적 탭에서는 임대를 할 수 있습니다."); return g;
 }
 const jget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, jset = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 let slot = jget(KEY), liveS_ = jget(KEY + "_live");
@@ -1788,7 +1895,7 @@ const VIEW = {
     <div class="fig"><div><b>${me.pts}</b><span>승점</span></div><div><b>${me.w}-${me.d}-${me.l}</b><span>승-무-패</span></div><div><b class="${acd < 75 ? "bad" : ""}">${acd}%</b><span>선발 체력</span></div><div><b style="font-family:inherit;font-size:20px;line-height:var(--fl)">${mood(amo)}</b><span>팀 사기</span></div></div>
     ${ask.length || G.offers.length ? `<section style="padding-bottom:4px"><div class="sec mh"><h2>답을 기다리는 소식</h2></div>${ask.map(mailH).join("")}${G.offers.length ? `<div class="mail row"><span style="flex:1"><b>영입 제안 ${G.offers.length}건</b><span class="mut sm" style="display:block">다른 구단이 우리 선수를 원합니다.</span></span><button class="chip" data-a="offers">제안 보기</button></div>` : ""}</section>` : ""}
     ${G.hi || G.mg > 0 || G.hist.length ? "" : `<div class="sec"><div class="note"><b>처음이라면</b><br>1. 전술에서 다음 상대와의 상성을 보고 공격 방식과 압박을 정하세요.<br>2. 체력이 80% 아래인 선수는 쉬게 하세요.<br>3. 질문이 오면 홈 화면 위쪽에 나옵니다. 답하면 사기와 신뢰도가 바뀝니다.<div class="chips" style="margin-top:10px"><button class="chip" data-a="hi">알겠습니다</button><button class="chip" data-a="help">자세한 도움말</button></div></div></div>`}
-    <div class="cols"><div>${planHtml()}<section class="sec"><h2>이사회</h2><div class="row"><span class="sm">목표: ${goalText()}</span><span class="sp"></span><span class="sm ${G.conf < 30 ? "bad" : ""}">신뢰도 ${Math.round(G.conf)}</span></div><div class="bar" style="margin:8px 0 10px"><i style="width:${G.conf}%;background:${G.conf < 30 ? "var(--bad)" : "var(--ink)"}"></i></div>${G.note ? `<p class="xs mut" style="margin-bottom:10px">지난 경기: ${G.note.map(([t, v]) => esc(t) + (v ? ` ${v > 0 ? "+" : ""}${v}` : "")).join(", ")}</p>` : ""}<div class="row"><span class="sm mut">최근 경기</span>${formBox(me.fm)}</div></section>
+    <div class="cols"><div>${planHtml()}<section class="sec"><h2>이사회</h2><div class="row"><span class="sm">목표: ${goalText()}</span><span class="sp"></span><span class="sm ${G.conf < 30 ? "bad" : ""}">신뢰도 ${Math.round(G.conf)}</span></div><div class="bar" style="margin:8px 0 10px"><i style="width:${G.conf}%;background:${G.conf < 30 ? "var(--bad)" : "var(--ink)"}"></i></div>${G.note ? `<p class="xs mut" style="margin-bottom:10px">지난 경기: ${G.note.map(([t, v]) => esc(t) + (v ? ` ${v > 0 ? "+" : ""}${v}` : "")).join(", ")}</p>` : ""}<div class="row"><span class="sm mut">최근 경기</span>${formBox(me.fm)}</div>${bdHome()}</section>
       <section class="sec"><h2>이번 주 훈련</h2><div class="chips">${Object.entries(TRAIN).map(([k, t]) => `<button class="chip" data-a="train" data-v="${k}" aria-pressed="${G.train === k}">${t[0]}</button>`).join("")}</div><p class="mut sm" style="margin-top:8px">${TRAIN[G.train][1]}</p></section></div>
     <section style="padding-bottom:20px"><div class="sec mh"><h2>소식함</h2></div>${news.slice(0, sub.mail || 7).map(mailH).join("") || `<p class="mut sm" style="padding:0 16px">새 소식이 없습니다. 경기를 치르면 여기에 소식이 쌓입니다.</p>`}${news.length > (sub.mail || 7) ? `<div class="sec"><button class="b alt w" data-a="mails">지난 소식 더 보기</button></div>` : ""}</section></div>`;
   },
@@ -2288,7 +2395,7 @@ function scoutView() {
   const c = G.sc, K = Object.values(c.P), by = { p: (a, b) => sum(scR(b)[1]) - sum(scR(a)[1]), o: (a, b) => sum(scR(b)[0]) - sum(scR(a)[0]), w: (a, b) => a.fee - b.fee }[sub.ps || "p"], L = K.sort((a, b) => (b.ag || 0) - (a.ag || 0) || by(a, b)), E = Object.keys(c.kn).filter(id => vNeed(id) && G.P[id].c !== G.me && !lnMine(id) && (XT(G.P[id].c) ? !PL[id].nn : G.lg.includes(G.P[id].c) && gAge(id) <= 23)).sort((a, b) => potM(b) - potM(a)).slice(0, sub.pe ? 40 : 6), W = Object.keys(c.wt).filter(id => vNeed(id));
   const row = x => { const [o, p] = scR(x), w = c.wt[x.id]; return `<button class="li" data-a="prs" data-v="${x.id}">${`<span class="pos ${GROUP[x.pos]}">${x.pos}</span>`}<span style="flex:1"><b class="ell" style="display:block">${esc(x.ko)}${x.nw ? ` <span class="xs warn">새로 찾음</span>` : ""}</b><span class="xs mut">${scAge(x)}세 · ${esc(x.na)} · 능력 ${rgT(o)}${x.ag ? ` · <b class="good">합의 완료</b>` : w ? ` · <b class="warn">지켜보는 중</b>` : ""}</span></span><span style="text-align:right;white-space:nowrap"><b class="n" style="font-size:20px;line-height:1.15;display:block">${rgT(p)}</b><span class="xs mut">${money(x.fee)}</span></span></button>`; };
   const h = `<div class="sec"><h2 style="margin-bottom:2px">우리 스카우트</h2><p class="mut sm">누르면 보낼 곳과 찾을 선수를 바꿀 수 있습니다.</p></div><div class="cols">${[0, 1, 2].map(i => { const s = c.s[i]; return s ? `<button class="li stf" data-a="sct" data-v="${i}"><span style="flex:1"><b>${esc(s.n)}</b> <span class="xs mut">${eyeT(s)}</span><span class="sm" style="display:block">${RGN[s.to][0]} · ${AGT[s.ag][0]} · ${GRT[s.gr]}</span></span><span class="xs mut" style="text-align:right;white-space:nowrap">다음 보고<br><b class="n" style="font-size:17px;color:var(--ink)">${md8(s.nx)}</b></span></button>` : i === c.s.length ? `<button class="li stf" data-a="sct" data-v="${i}"><span style="flex:1"><b>빈자리</b><span class="xs mut" style="display:block">한 명 더 고용할 수 있습니다.</span></span><span class="xs mut">고용하기 ›</span></button>` : ""; }).join("")}</div>
-  <div class="sec"><div class="row"><h2 style="flex:1">찾은 선수 ${L.length}</h2><select id="psrt" aria-label="정렬" style="width:auto;height:40px;font-size:15px">${[["p", "잠재력순"], ["o", "능력순"], ["w", "싼 순"]].map(([k, t]) => `<option value="${k}" ${(sub.ps || "p") === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>${L.length ? `<p class="mut xs" style="text-align:right;margin-top:4px">오른쪽 숫자: 잠재력${scOn() ? " 추정" : ""}, 이적료</p>` : `<p class="mut sm" style="margin-top:6px">아직 찾은 선수가 없습니다. 다음 보고서를 기다려 주세요.</p>`}</div><div class="cols">${L.map(row).join("")}</div>
+  <div class="sec"><div class="row"><h2 style="flex:1">찾은 선수 ${L.length}</h2><select id="psrt" aria-label="정렬" style="width:auto;height:44px">${[["p", "잠재력순"], ["o", "능력순"], ["w", "싼 순"]].map(([k, t]) => `<option value="${k}" ${(sub.ps || "p") === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>${L.length ? `<p class="mut xs" style="text-align:right;margin-top:4px">오른쪽 숫자: 잠재력${scOn() ? " 추정" : ""}, 이적료</p>` : `<p class="mut sm" style="margin-top:6px">아직 찾은 선수가 없습니다. 다음 보고서를 기다려 주세요.</p>`}</div><div class="cols">${L.map(row).join("")}</div>
   ${E.length && scOn() ? `<div class="sec"><h2 style="margin-bottom:2px">지켜본 다른 구단 선수</h2><p class="mut sm">선수 창에서 '지켜보게 하기'를 누르면 더해집니다.</p></div><div class="cols">${[...W.filter(id => !E.includes(id)), ...E].map(id => `<button class="li" data-a="pl" data-v="${id}">${posB(id)}<span style="flex:1;min-width:0">${nmT(id)}<span class="xs mut">${age(id)}세 · ${cn(G.P[id].c)} · 능력 ${rgT(abR(id))}${c.wt[id] ? ` · <b class="warn">지켜보는 중</b>` : ""}</span></span><span style="text-align:right;white-space:nowrap"><b class="n" style="font-size:20px;line-height:1.15;display:block">${gAge(id) > 26 ? "-" : rgT(potR(id))}</b><span class="xs mut">${money(value(id))}</span></span></button>`).join("")}</div>${!sub.pe && Object.keys(c.kn).length > 8 ? `<div class="sec"><button class="b alt w" data-a="scmore">더 보기</button></div>` : ""}` : ""}
   <section class="sec" style="padding-bottom:28px"><h2>선수 정보 가리기</h2><p class="mut sm" style="margin-bottom:10px">${scOn() ? "켜져 있습니다. 잠재력은 범위로만 보이고, 스카우트가 지켜볼수록 좁아집니다." : "꺼져 있습니다. 잠재력과 찾은 선수의 능력이 정확히 보입니다. 켜면 스카우트의 실력이 중요해집니다."}</p><button class="chip" data-a="schide">${scOn() ? "가리기 끄기" : "가리기 켜기"}</button></section>`;
   K.forEach(x => { x.nw = 0; }); return h;
@@ -2407,6 +2514,36 @@ const TGACT = {
   lsb(v) { const b = +v[0], id = v.slice(2), p = G.P[id]; if (!p || p.c !== G.me || lnIn(id)) return; p.lst = (p.lst || 0) ^ b; if (!(p.lst & b)) G.offers = G.offers.filter(o => o.id !== id || !!o.ln !== (b === 2)); save(); redraw(); keepS(() => plSheet(id)); },
   tgf(v) { sub.stf = sub.stf === v ? null : v; redraw(); }, mst(v) { const at = () => { const e = $(`[data-a=mst][data-v=${v}]`); return e ? e.getBoundingClientRect().top : 0; }, y = at(); sub.mst = sub.mst === v ? null : v; sub.lim = 30; redraw(); mn.scrollTop += at() - y; }      // 위의 추천이 사라져도 누른 버튼은 제자리에
 };
+/* =====================================================================
+   이사회 화면: 홈 화면의 이사회 칸에서 열리는 요청 창
+   ===================================================================== */
+const bdTone = v => v > 0 ? "good" : v < 0 ? "bad" : "", bdChip = p => { const [t, v] = bdLv(p); return `<b class="sm ${bdTone(v)}" style="white-space:nowrap">${t}</b>`; };
+/* 홈 화면에 넣는 부분: 공사 중인 것과 요청 버튼 */
+const bdHome = () => `${G.bd.p.filter(p => p.c === G.me).map(p => `<p class="sm" style="margin-top:8px">${p.k === "stad" ? `경기장 증축 공사 중 (+${p.v.toLocaleString()}석)` : `${p.k === "tr" ? "훈련" : "유스"} 시설 공사 중`} · ${mdK(p.d)} 완공</p>`).join("")}<button class="b alt w" style="margin-top:12px" data-a="bdo">이사회에 요청하기</button>`;
+function bdSheet() {
+  const c = G.me, n = capOf(c), f = crowd(c), W = Math.round(fillOf(c) * 100), row = (t, v) => `<div><span class="xs mut" style="display:block">${t}</span><b class="n" style="font-size:19px;white-space:nowrap">${v}</b></div>`;
+  openS(`<div class="row" style="padding:0 16px 10px"><span style="flex:1"><h2>이사회에 요청하기</h2><span class="mut sm">신뢰도 ${Math.round(G.conf)} · 목표 ${goalText()}</span></span>${xBtn}</div>
+  <div class="bdg">${row("경기장", n.toLocaleString() + "석")}${row("예상 관중", `${f.toLocaleString()}명 (${W}%)`)}${row("훈련 시설", star(facL(c, "tr")))}${row("유스 시설", star(facL(c, "yo")))}</div>
+  ${Object.entries(BDK).map(([k, x]) => { const no = bdNo(k); return `<button class="li" data-a="bdk" data-v="${k}"><span style="flex:1;min-width:0"><b style="display:block">${x.t}</b><span class="xs mut">${esc(no || x.s)}</span></span>${no ? `<span class="sm mut" style="white-space:nowrap">${bdRun(k) ? "공사 중" : G.bd.n[k] > G.day ? (G.bd.ok[k] ? "승낙됨" : "거절됨") : ""}</span>` : `<span style="text-align:right;white-space:nowrap"><span class="xs mut" style="display:block">가능성</span>${bdChip(bdOdds(k, 0).p)}</span>`}</button>`; }).join("")}
+  <p class="xs mut" style="padding:12px 16px 4px">경기와 경기 사이에 한 가지만 요청할 수 있습니다. 거절당하면 신뢰도가 조금 떨어지고, 거절이 쌓이면 더 떨어집니다.${G.bd.tot >= .05 ? ` 이번 시즌 새 관중석 수입은 ${mon2(G.bd.tot)}입니다.` : ""}</p>`); shF = bdSheet;
+}
+let bdI = 1;
+function bdOne(k) {
+  const x = BDK[k], no = bdNo(k), i = Math.min(bdI, x.o.length - 1), { p, W } = bdOdds(k, i);
+  openS(`<div class="row" style="padding:0 16px 8px"><h2 style="flex:1">${x.t}</h2>${xBtn}</div><div style="padding:0 16px">${x.o.length > 1 ? `<div class="chips eq">${x.o.map((o, j) => `<button class="chip" data-a="bdi" data-v="${k}:${j}" aria-pressed="${i === j}" style="min-height:54px;line-height:1.25">${o[0]}<span class="xs" style="display:block;font-weight:500">${k === "fund" ? "+" + money(bdAmt(j)) : "+" + bdSeats(j).toLocaleString() + "석"}</span></button>`).join("")}</div>` : ""}
+  <p class="sm" style="margin:12px 0">${bdEff(k, i)}</p>${no ? `<p class="sm bad" style="margin-bottom:12px">${esc(no)}</p>` : `<div class="row" style="margin:14px 0 4px"><h3 style="font-size:16px;flex:1">승낙 가능성</h3>${bdChip(p)}</div>${W.map(([v, t]) => pm([v, t])).join("")}`}
+  <button class="b w" style="margin-top:14px" data-a="bdg" data-v="${k}:${i}" data-c="한 번 더 누르면 요청합니다" ${no ? "disabled" : ""}>요청하기</button></div>`); shF = () => bdOne(k);
+}
+function bdRes(k, r) {
+  const T = { 1: ["승낙", "good"], 0: ["거절", "bad"], 2: ["조건부 승낙", ""] }[r.ok]; shB = [];
+  openS(`<div class="row" style="padding:0 16px 8px"><h2 style="flex:1">${BDK[k].t}</h2>${r.ok === 2 ? "" : xBtn}</div><div style="padding:0 16px"><p class="${T[1]}" style="font:400 40px/1.15 var(--disp)">${T[0]}</p><p style="margin:8px 0 16px">${esc(r.t)}${r.ok === 0 && r.d ? ` 신뢰도가 ${r.d} 떨어졌습니다.` : ""}</p>${r.ok === 2 ? `<button class="b w" data-a="bdc" data-v="${k}:1">목표를 높이고 받아들이기</button><button class="b alt w" style="margin-top:8px" data-a="bdc" data-v="${k}:0">그만두기</button>` : `<button class="b w" data-a="bdx">확인</button>`}</div>`); shF = () => bdRes(k, r);
+}
+const BDACT = {
+  bdx() { shB = []; closeS(); },
+  bdo() { shB = []; if (G.bd.cd) return bdRes(G.bd.cd.k, { ok: 2, t: `목표를 "${goalLabel(G.bd.cd.tg)}"로 높인다면 받아들이겠다고 합니다.` }); bdSheet(); },
+  bdk(v) { shB.push({ f: bdSheet, y: sh.firstChild ? sh.firstChild.scrollTop : 0 }); bdI = 1; bdOne(v); }, bdi(v) { const [k, i] = v.split(":"); bdI = +i; keepS(() => bdOne(k)); },
+  bdg(v) { const [k, i] = v.split(":"), r = bdAsk(k, +i); if (!r) return bdOne(k); save(); redraw(); bdRes(k, r); }, bdc(v) { const [k, y] = v.split(":"), r = bdCond(+y); if (!r) return closeS(); save(); redraw(); bdRes(k, r); }
+};
 
 /* ---------- 전술판 그리기 ---------- */
 const PLINES = `<svg viewBox="0 0 68 84" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".35" aria-hidden="true"><path d="M2 2h64v80H2zM2 32h64M17 82V69h34v13M26 82v-5h16v5M17 2v10h34V2"/><circle cx="34" cy="32" r="8"/></svg>`;
@@ -2420,7 +2557,7 @@ function tacBtns(t, xi, p) {
   <section class="sec"><h2>경기 태도</h2><div class="chips eq tall">${[-2, -1, 0, 1, 2].map(k => `<button class="chip" data-a="${p}ment" data-v="${k}" aria-pressed="${+t.ment === k}">${MENT[k]}</button>`).join("")}</div><p class="mut sm" style="margin-top:8px">${t.ment > 0 ? "득점 기회가 늘지만 실점 위험도 커집니다." : t.ment < 0 ? "실점 위험을 줄이는 대신 득점 기회도 줄어듭니다." : "공격과 수비의 비중을 똑같이 둡니다."}</p></section>`;
 }
 const HELP = `<h3>공격 방식과 압박의 상성</h3>${[[1, "강한 압박은 점유 축구를 무너뜨립니다."], [1, "역습은 강한 압박의 뒷공간을 찌릅니다."], [1, "낮은 압박은 역습할 공간을 지웁니다."], [1, "점유 축구는 낮게 내려선 팀을 몰아붙입니다."], [1, "측면 공격은 가운데에 몰린 4-3-1-2에 강합니다."], [-1, "측면 공격은 뒤에 세 명 이상 두는 팀에 막힙니다."]].map(pm).join("")}
-<h3 style="margin-top:14px">조작</h3>${["선발 화면과 경기 중 교체 창에서는 두 선수를 차례로 누르면 서로 바뀝니다. 벤치 선수도 똑같습니다.", "선발을 잘못 바꿨으면 '되돌리기'를 누르세요.", "노란색으로 바뀐 버튼은 한 번 더 눌러야 실행됩니다.", "창은 아래로 쓸어내려 닫을 수 있습니다.", "뛸 자리가 없는 어린 선수는 이적 탭의 임대에서 다른 팀에 보내면 더 빨리 자랍니다.", "'바로 결과'와 '끝까지'를 누르면 남은 교체는 수석코치가 맡고, 전술은 그대로 유지됩니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">스태프</h3>${["선수단 탭 위쪽의 '스태프'에서 코치 11명을 보고 바꿀 수 있습니다. 별 3개가 보통입니다.", "연봉 합계가 스태프 예산을 넘지 않아야 합니다. 한 명을 최고로 뽑으려면 다른 자리를 낮춰야 할 수도 있습니다.", "비디오분석관의 추천과 수석코치의 조언은 경기 준비 화면에 나옵니다. '적용'을 누르면 바로 바뀝니다.", "팀을 옮기면 코치진은 두고 가고 수석코치만 데려갈 수 있습니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">스카우트</h3>${["이적 탭의 '스카우트'에서 보낼 지역과 찾을 선수를 정합니다. 보고서는 4주마다 옵니다.", "잠재력은 추정치라 틀릴 수 있습니다. '더 지켜보기'를 하면 범위가 절반으로 좁아집니다. 한 번에 3명까지입니다.", "이적시장이 닫혀 있을 때는 돈을 먼저 내고 사전 합의를 할 수 있습니다. 다음 시장이 열리면 합류합니다.", "찾은 선수는 몇 주가 지나면 다른 구단으로 떠납니다."].concat(["이적 탭의 영입에서 '해외 13팀'을 고르면 레알 마드리드, 바르셀로나 같은 팀의 실제 선수를 살 수 있습니다. 한 팀에서 한 시즌에 2명까지입니다."]).map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">선수 상태 표시</h3>${["이적: 팔 생각이 있는 선수입니다. 다른 팀 선수는 조금 싸게 살 수 있고, 우리 선수는 제안이 자주 옵니다.", "임대: 빌려줄 생각이 있는 선수입니다. 우리 선수를 임대 대상으로 정하면 빌리려는 팀이 제안합니다.", "불만: 사기가 바닥이거나 주전급인데 오래 못 뛴 선수입니다. 우리 선수는 내보내거나 면담으로 풀어 주세요.", "영입설: 다른 팀이 우리 선수를 노리고 있습니다. 이적시장이 열리면 제안이 올 수 있습니다.", "★: 내가 등록한 관심 선수입니다. 이적·임대 대상이 되거나 팀을 옮기면 소식함으로 알려 드립니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">승격과 강등</h3>${["1부에서는 마지막 세 팀, 2부 세 팀, 3부 네 팀, 4부 두 팀이 떨어집니다.", "2부와 3부는 2위까지, 4부는 3위까지 바로 올라갑니다. 마지막 한 자리는 플레이오프에서 이긴 팀이 가져갑니다.", "플레이오프는 2부 3~8위, 3부 3~6위, 4부 4~7위가 나갑니다. 4강은 두 경기 합산, 결승은 중립 구장 단판입니다.", "강등돼도 이사회 신뢰도가 25 이상이면 팀에 남을 수 있습니다.", "아래 리그 팀은 위 리그의 25세 이하 선수를 4명까지 임대로 데려올 수 있습니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">알아 두면 좋은 것</h3>${["적합도가 높은 공격 방식이 가장 큰 힘이 됩니다. 선발을 바꾸면 적합도도 바뀝니다.", "숙련도는 같은 포메이션을 계속 쓸수록 오릅니다.", "체력은 다음 경기까지 하루에 약 4%씩 회복됩니다. 강한 압박을 매주 쓰려면 교체와 휴식이 필요합니다.", "상대는 가끔 평소와 다른 전술을 들고 나옵니다. 경기 전에 꼭 확인하세요.", "이사회는 경기마다 기대 승점과 실제 결과를 비교합니다. 이기면 신뢰도는 반드시 오릅니다.", "컵 경기는 주중에 열려 체력 부담이 큽니다. 상대가 약하면 경기 준비 화면의 로테이션으로 주전을 쉬게 하세요.", "리그 5위까지 챔피언스리그, FA컵 우승팀과 다음 순위 팀이 유로파리그, 리그컵 우승팀이 콘퍼런스리그에 나갑니다.", "리그컵은 결승만 연장전을 치르고, 나머지 라운드는 비기면 바로 승부차기입니다.", "시즌이 끝나면 나이에 따라 선수의 능력이 바뀝니다.", "잠재력은 선수가 자랄 수 있는 한계입니다. 홈 화면 ⋯ 메뉴의 선수 에디터에서 바꿀 수 있습니다."].map(t => pm([0, t])).join("")}`;
+<h3 style="margin-top:14px">조작</h3>${["선발 화면과 경기 중 교체 창에서는 두 선수를 차례로 누르면 서로 바뀝니다. 벤치 선수도 똑같습니다.", "선발을 잘못 바꿨으면 '되돌리기'를 누르세요.", "노란색으로 바뀐 버튼은 한 번 더 눌러야 실행됩니다.", "창은 아래로 쓸어내려 닫을 수 있습니다.", "뛸 자리가 없는 어린 선수는 이적 탭의 임대에서 다른 팀에 보내면 더 빨리 자랍니다.", "'바로 결과'와 '끝까지'를 누르면 남은 교체는 수석코치가 맡고, 전술은 그대로 유지됩니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">스태프</h3>${["선수단 탭 위쪽의 '스태프'에서 코치 11명을 보고 바꿀 수 있습니다. 별 3개가 보통입니다.", "연봉 합계가 스태프 예산을 넘지 않아야 합니다. 한 명을 최고로 뽑으려면 다른 자리를 낮춰야 할 수도 있습니다.", "비디오분석관의 추천과 수석코치의 조언은 경기 준비 화면에 나옵니다. '적용'을 누르면 바로 바뀝니다.", "팀을 옮기면 코치진은 두고 가고 수석코치만 데려갈 수 있습니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">스카우트</h3>${["이적 탭의 '스카우트'에서 보낼 지역과 찾을 선수를 정합니다. 보고서는 4주마다 옵니다.", "잠재력은 추정치라 틀릴 수 있습니다. '더 지켜보기'를 하면 범위가 절반으로 좁아집니다. 한 번에 3명까지입니다.", "이적시장이 닫혀 있을 때는 돈을 먼저 내고 사전 합의를 할 수 있습니다. 다음 시장이 열리면 합류합니다.", "찾은 선수는 몇 주가 지나면 다른 구단으로 떠납니다."].concat(["이적 탭의 영입에서 '해외 13팀'을 고르면 레알 마드리드, 바르셀로나 같은 팀의 실제 선수를 살 수 있습니다. 한 팀에서 한 시즌에 2명까지입니다."]).map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">이사회 요청</h3>${["홈 화면의 이사회 칸에서 이적 자금, 경기장 증축, 훈련·유스 시설, 스태프 예산, 시즌 목표를 요청할 수 있습니다.", "신뢰도가 높고 목표보다 좋은 순위일수록 잘 받아들입니다. 누르기 전에 가능성과 이유를 볼 수 있습니다.", "목표를 높이는 조건으로 받아들이기도 합니다.", "경기장은 관중석이 90% 넘게 차야 늘리기 쉽습니다. 성적이 좋으면 팬이 늘어납니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">선수 상태 표시</h3>${["이적: 팔 생각이 있는 선수입니다. 다른 팀 선수는 조금 싸게 살 수 있고, 우리 선수는 제안이 자주 옵니다.", "임대: 빌려줄 생각이 있는 선수입니다. 우리 선수를 임대 대상으로 정하면 빌리려는 팀이 제안합니다.", "불만: 사기가 바닥이거나 주전급인데 오래 못 뛴 선수입니다. 우리 선수는 내보내거나 면담으로 풀어 주세요.", "영입설: 다른 팀이 우리 선수를 노리고 있습니다. 이적시장이 열리면 제안이 올 수 있습니다.", "★: 내가 등록한 관심 선수입니다. 이적·임대 대상이 되거나 팀을 옮기면 소식함으로 알려 드립니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">승격과 강등</h3>${["1부에서는 마지막 세 팀, 2부 세 팀, 3부 네 팀, 4부 두 팀이 떨어집니다.", "2부와 3부는 2위까지, 4부는 3위까지 바로 올라갑니다. 마지막 한 자리는 플레이오프에서 이긴 팀이 가져갑니다.", "플레이오프는 2부 3~8위, 3부 3~6위, 4부 4~7위가 나갑니다. 4강은 두 경기 합산, 결승은 중립 구장 단판입니다.", "강등돼도 이사회 신뢰도가 25 이상이면 팀에 남을 수 있습니다.", "아래 리그 팀은 위 리그의 25세 이하 선수를 4명까지 임대로 데려올 수 있습니다."].map(t => pm([0, t])).join("")}<h3 style="margin-top:14px">알아 두면 좋은 것</h3>${["적합도가 높은 공격 방식이 가장 큰 힘이 됩니다. 선발을 바꾸면 적합도도 바뀝니다.", "숙련도는 같은 포메이션을 계속 쓸수록 오릅니다.", "체력은 다음 경기까지 하루에 약 4%씩 회복됩니다. 강한 압박을 매주 쓰려면 교체와 휴식이 필요합니다.", "상대는 가끔 평소와 다른 전술을 들고 나옵니다. 경기 전에 꼭 확인하세요.", "이사회는 경기마다 기대 승점과 실제 결과를 비교합니다. 이기면 신뢰도는 반드시 오릅니다.", "컵 경기는 주중에 열려 체력 부담이 큽니다. 상대가 약하면 경기 준비 화면의 로테이션으로 주전을 쉬게 하세요.", "리그 5위까지 챔피언스리그, FA컵 우승팀과 다음 순위 팀이 유로파리그, 리그컵 우승팀이 콘퍼런스리그에 나갑니다.", "리그컵은 결승만 연장전을 치르고, 나머지 라운드는 비기면 바로 승부차기입니다.", "시즌이 끝나면 나이에 따라 선수의 능력이 바뀝니다.", "잠재력은 선수가 자랄 수 있는 한계입니다. 홈 화면 ⋯ 메뉴의 선수 에디터에서 바꿀 수 있습니다."].map(t => pm([0, t])).join("")}`;
 
 /* 금액 막대: 가장 낮은 값과 남은 예산(또는 몸값의 2.5배) 사이를 0~100으로 나눈다 */
 const bidTop = () => Math.max(1, Math.min(Math.max(G.bud, .5), Math.max(value(bid.id) * 2.5, 3))), bidPos = v => Math.round(clamp(Math.sqrt(Math.max(0, v - .3) / Math.max(.1, bidTop() - .3)) * 100, 0, 100));
@@ -2565,7 +2702,7 @@ function mood_() { const M = L.M, r = avg(M.mom.slice(-7)), i = r > 0 ? 0 : 1, t
 function feed(m, cls, t) { const f = $("#feed"); if (!f) return; const d = document.createElement("div"); d.className = "fd " + cls; const a = document.createElement("span"), b = document.createElement("span"); a.className = "n"; a.textContent = m ? m + "'" : ""; b.textContent = t; d.append(a, b); f.prepend(d); while (f.children.length > 60) f.lastChild.remove(); L.fm = L.M.min; }
 function hud() {
   const M = L.M, [A, B] = M.s, e = $("#mi"), S = M.s[M.my]; if (!e) return; e.textContent = L.done ? "종료" : L.pks ? `승부차기 ${L.pks[0]}-${L.pks[1]}` : L.ht ? "전반 종료" : (M.half > 2 ? "연장 " : "") + minLabel(M) + "'"; if (M.ko && M.ko.agg && $("#ag")) $("#ag").textContent = `${CSH[M.cup]} · 합계 ${L.sc[0] + M.ko.agg[0]}-${L.sc[1] + M.ko.agg[1]}`; $("#sc").textContent = L.sc[0] + " - " + L.sc[1]; const pc = A.pc + B.pc ? Math.round(A.pc / (A.pc + B.pc) * 100) : 50;
-  $("#stt").innerHTML = `<span>${pc}%</span><span class="mut xs">점유</span><span>${100 - pc}%</span><span class="sp"></span><span>${A.sh}</span><span class="mut xs">슈팅</span><span>${B.sh}</span><span class="sp"></span><span>${A.xg.toFixed(1)}</span><span class="mut xs">기대 득점</span><span>${B.xg.toFixed(1)}</span>`;
+  $("#stt").innerHTML = [[pc + "%", "점유", 100 - pc + "%"], [A.sh, "슈팅", B.sh], [A.xg.toFixed(1), "기대 득점", B.xg.toFixed(1)]].map(([x, t, y]) => `<span class="s3"><span>${x}</span><span class="mut xs">${t}</span><span>${y}</span></span>`).join("");
   const cd = Math.round(avg(onIds(S).filter(id => slotOf(S, id)[0] !== "GK").map(id => S.cd[id]))), fx = [`평균 체력 ${cd}%`]; if (S.tt > 0) fx.push(S.talk > 1 ? `집중력 상승 ${S.tt}분` : `어수선함 ${S.tt}분`); if (S.st > 0) fx.push(S.shout > 1 ? `독려 효과 ${S.st}분` : "독려 실패"); if (onIds(S).length < 11) fx.push(`${onIds(S).length}명`); $("#fx").textContent = fx.join(" · ");
   $("#msub").textContent = "교체·자리 " + S.subs; const c = L.cool > 0; $("#shout").disabled = c; $("#shout").style.opacity = c ? .5 : 1; $("#pz").textContent = L.pause ? "계속" : "일시정지"; drawMom();
 }
@@ -2609,7 +2746,7 @@ function finish() {
 /* ---------- 버튼을 눌렀을 때 할 일 ---------- */
 const liveS = () => L.M.s[L.M.my];
 const ACT = {
-  ...EDACT, ...TGACT, ...CXACT, ...LNACT, ...CUPACT, ...UXACT, ...STACT, ...SCACT,
+  ...EDACT, ...TGACT, ...BDACT, ...CXACT, ...LNACT, ...CUPACT, ...UXACT, ...STACT, ...SCACT,
   close() { if (edDirty) { edDirty = false; redraw(); } if (backS()) return; closeS(); if (scr === "live" && L) { const P = L.bp; if (P && P.on.some((id, i) => id !== liveS().on[i])) toast("바꾼 내용을 적용하지 않고 닫았습니다."); L.bp = null; resumeLive(); } },
   sdiv(v) { sub.sd = +v; const y = mn.scrollTop; draw(); mn.scrollTop = y; }, dv(v) { sub.dv = +v; redraw(); },
   go(v) { const same = v === scr; go(v, same ? 0 : posY[v]); }, mode(v) { mode = v; const y = mn.scrollTop; draw(); mn.scrollTop = y; },
@@ -2654,6 +2791,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && sh.classLi
 /* 아이폰 홈 화면 앱은 화면 높이를 위쪽 상태 표시줄만큼(47~62px) 짧게 알려 줘서 아래에 빈칸이 남는다.
    알려 주는 값이 그때그때 달라 믿을 수 없으므로, 세로로 전체 화면을 쓰는 홈 화면 앱이면 항상 실제 폰 화면 높이를 쓴다.
    (사파리, 안드로이드, 컴퓨터에서는 아무 일도 하지 않음) */
+if (/iP(hone|ad|od)/.test(navigator.userAgent)) { const v = $("meta[name=viewport]"); if (v && !/maximum-scale/.test(v.content)) v.content += ",maximum-scale=1"; }      // 아이폰이 입력칸을 누를 때 화면을 저절로 확대하지 않게
 const topEl = document.createElement("i"); topEl.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:var(--top)"; document.body.append(topEl);      // 위쪽 여백을 재는 자
 function fitApp() {
   if (navigator.standalone !== true) return; const R = document.documentElement, W = Math.min(screen.width, screen.height), H = Math.max(screen.width, screen.height) + "px", up = Math.abs(innerWidth - W) < 2;
