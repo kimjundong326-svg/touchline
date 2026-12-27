@@ -91,6 +91,10 @@ select{height:46px;border-radius:10px;border:1px solid var(--line);background:va
 .rg input{grid-area:r;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:pan-y}.rg input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:14px;background:var(--sel);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}.rg input::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}.rg input::-moz-range-thumb{width:24px;height:24px;border-radius:14px;background:var(--sel);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
 .eh{font-size:16px;font-weight:700;margin:18px 0 8px}.edf{position:sticky;bottom:calc(-1*var(--sb));display:flex;gap:8px;padding:12px 16px var(--sb);margin:16px 0 calc(-1*var(--sb));background:var(--bg);border-top:1px solid var(--line)}
 .chip[disabled]{opacity:.45;cursor:default}
+.cxl .ck{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--mut);font:700 15px/20px var(--num);text-align:center;color:var(--onsel)}.cxl[aria-checked=true] .ck{background:var(--sel);border-color:var(--sel)}.cxl[aria-checked=false]{opacity:.62}
+.cxf{display:block;margin-top:0;padding-top:6px;box-shadow:0 -6px 16px rgba(0,0,0,.08)}.cxr{display:grid;grid-template-columns:78px 44px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:3px 0}.cxr>span{line-height:1.2}.cxr b,.cxi b{font-size:15px;display:block}.cxr em{font:600 13px/1.2 inherit;font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}.cxr .chip{padding:0;font-size:18px}
+.cxr input{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:pan-y}.cxr input:disabled{opacity:.4}.cxr input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}.cxr input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:14px;background:var(--sel);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.cxi{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:6px;align-items:center;padding-top:5px}.cxi .chip{padding:0;font-size:14px}
 /* 전술 화면의 선발|전술 전환 (넓은 화면에서는 둘 다 보인다) */
 .seg{display:flex;gap:2px;padding:3px;margin:-8px 0;border-radius:12px;background:rgba(127,127,127,.28);background:color-mix(in srgb,var(--on) 18%,transparent)}.seg button{min-height:40px;padding:0 18px;border-radius:9px;font-weight:700;font-size:16px;text-align:center}.seg [aria-pressed=true]{background:var(--on);color:var(--c1)}
 @media(max-width:859.9px){.tacp[data-t=tac]>div:first-child,.tacp[data-t=xi]>div:last-child{display:none}}@media(min-width:860px){.seg:not(.keep){display:none}}@media(max-width:859.9px){#hd .wide{display:none}}.tacp .sec{padding-top:14px}.tacp .sec>h2{margin-bottom:8px}
@@ -551,7 +555,12 @@ function applyMatch(M) {
 /* ---------- 일정과 순위표 (승격 팀은 강등 팀의 일정 자리를 물려받는다) ---------- */
 function rounds() { const m = c => G.map[c] || c; return ROUNDS.map(r => ({ d: r.d, m: r.m.map(([h, a]) => G.season % 2 ? [m(h), m(a)] : [m(a), m(h)]) })); }
 const fixOf = (r, c) => rounds()[r].m.find(m => m.includes(c));
-const roundDate = i => { const d = ROUNDS[i].d; return (+d.slice(0, 4) + G.season - 1) + d.slice(4); };
+/* 시즌 날짜: 연도만 바꾸면 요일이 밀리므로, 한 시즌의 모든 날짜를 7일의 배수만큼 똑같이 옮긴다.
+   그래서 몇 시즌이 지나도 요일과 경기 간격이 첫 시즌과 같고, 실제 달력과는 며칠만 차이 난다 */
+const seaDays = n => Math.round((Date.UTC(2025 + n, 7, 22) - Date.UTC(2026, 7, 22)) / 6048e5) * 7, SDC = {};
+const seaDate = d => SDC[G.season + d] || (SDC[G.season + d] = new Date(Date.parse(d + "T12:00:00Z") + seaDays(G.season) * 864e5).toISOString().slice(0, 10));
+/* 크리스마스 당일(12월 25일)에 걸린 시즌은 그 라운드와 바로 다음 라운드를 하루씩 미룬다 */
+const XMAS = "2026-12-26", roundDate = i => { const d = ROUNDS[i].d, x = seaDate(d); return (d === XMAS || d === "2026-12-29") && seaDate(XMAS).slice(5) === "12-25" ? new Date(Date.parse(x + "T12:00:00Z") + 864e5).toISOString().slice(0, 10) : x; };
 let TBL = null, TBLK = "";
 function table() {
   const k = G.season + "/" + G.res.filter(Boolean).length + "/" + G.me + "/" + G.mode + "/" + G.sv; if (TBLK === k) return TBL;
@@ -593,7 +602,7 @@ const potOf = (o, a, h) => a <= 23 ? Math.min(95, o + (24 - a) * (.5 + (h % 10) 
 const fresh = (c, o, pt) => ({ c, o, pt, cd: ri(90, 100), mo: 62, inj: 0, sus: 0, y: 0, ap: 0, g: 0, a: 0, rs: 0, fr: [], st: 0, lst: 0, mv: 0, k: [0, 0, 0] });
 function newTac(c, fam) { const f = CLUBS[c].f, xi = pickXI(c, f); return { f, xi, want: [...xi], bench: [], ment: 0, sty: CLUBS[c].sty, prs: CLUBS[c].prs, fam: { [f]: fam } }; }
 function newGame(club, mode, ed, hide) {                                   // ed: 에디터에서 고쳐 둔 새 게임용 명단
-  G = { v: 3, day: mode === "x" ? "2026-12-26" : "2026-08-22", tro: [], dv: DATA_VER, sv: Date.now() % 1e9, mode, me: club, season: 1, r: mode === "x" ? 16 : 0, P: {}, ng: {}, gone: [], lg: [...FIRST], map: {}, coh: {}, xs: { out: {}, yr: 1, n: {} }, res: [], base: mode === "x" ? JSON.parse(JSON.stringify(REAL_TABLE)) : null, bud: Math.round(CLUBS[club].bud * (mode === "x" ? .7 : 1)), conf: 60, mg: 0, train: "tac", inbox: [], offers: [], neg: {}, hist: [], n: 0, chat: 0 };
+  G = { v: 3, cal: 1, day: mode === "x" ? "2026-12-26" : "2026-08-22", tro: [], dv: DATA_VER, sv: Date.now() % 1e9, mode, me: club, season: 1, r: mode === "x" ? 16 : 0, P: {}, ng: {}, gone: [], lg: [...FIRST], map: {}, coh: {}, xs: { out: {}, yr: 1, n: {} }, res: [], base: mode === "x" ? JSON.parse(JSON.stringify(REAL_TABLE)) : null, bud: Math.round(CLUBS[club].bud * (mode === "x" ? .7 : 1)), conf: 60, mg: 0, train: "tac", inbox: [], offers: [], neg: {}, hist: [], n: 0, chat: 0 };
   G.px = {}; resetPL(); for (const id in ed || {}) if (BASE[id]) { const e = ed[id], b = BASE[id], x = {}; ["b", "pos", "fl", "at"].forEach(k => { if (e[k] != null) x[k] = e[k]; }); if (e.pt != null) x.cap = 1; x.og = [b.o, potOf(b.o, age(id), hash(id)), { b: b.b, pos: b.pos, fl: b.fl }]; G.px[id] = x; }
   resetPL({}, ed); IDS.forEach(id => { const q = PL[id]; G.P[id] = fresh(q.c, q.o, q.o); }); IDS.forEach(id => { const o = PL[id].o, e = ed && ed[id]; G.P[id].pt = e && e.pt != null ? Math.max(o, e.pt) : Math.max(o, potOf(o, age(id), hash(id))); }); resetPL({}, G.px);
   if (mode === "x") {                                                // 실제 성적을 팀 분위기와 응집력으로 옮긴다
@@ -797,9 +806,17 @@ const SLOTS = [
 ];
 /* 컵 4강이나 결승과 날짜가 겹치는 리그 라운드는 우리가 그 경기에 나갈 때만 주중으로 옮긴다 */
 const MOVE = { 29: ["LCF", 4], 32: ["FA7", -3], 36: ["FAF", -4] };
-const yr = d => (+d.slice(0, 4) + G.season - 1) + d.slice(4), dayGap = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
+const yr = seaDate, dayGap = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
 const plusDays = (d, n) => new Date(+new Date(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 function leagueDate(i) { const d = roundDate(i), m = MOVE[i]; return m && G.cp && myTie(SLOTS.find(s => s.id === m[0])) ? plusDays(d, m[1]) : d; }
+
+/* 예전 버전에서 2시즌 이상 진행한 저장: '오늘'과 스카우트 날짜를 새 달력에 맞게 며칠 옮긴다 (쉬는 날이 줄어들지 않게) */
+function calFix() {
+  const n = G.season - 1; if (G.cal) return; G.cal = 1; if (n < 1 || !G.day) return;
+  const [y, m, d] = G.day.split("-").map(Number), k = seaDays(G.season) - Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y - n, m - 1, d)) / 864e5), mv = x => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) ? plusDays(x, k) : x; if (!k) return;
+  const om = G.day.slice(0, 7); G.day = mv(G.day); if (G.stf && G.stf.m === om) G.stf.m = G.day.slice(0, 7);
+  if (G.sc) { (G.sc.s || []).forEach(s => { if (s) s.nx = mv(s.nx); }); for (const i in G.sc.wt || {}) G.sc.wt[i] = mv(G.sc.wt[i]); for (const i in G.sc.P || {}) if (G.sc.P[i]) G.sc.P[i].x = mv(G.sc.P[i].x); }
+}
 
 /* ---------- 해외·하부 리그 팀: 실제 명단(XSQ)이 있으면 그 선수들, 없으면 전력에 맞춰 등번호 선수 22명을 만든다 ---------- */
 const VNUM = { GK: [1, 13], RB: [2, 22], LB: [3, 15], CB: [4, 5, 12, 25], DM: [6, 20], CM: [8, 14, 16], AM: [10, 18], RW: [7, 21], LW: [11, 17], ST: [9, 19] };
@@ -985,7 +1002,7 @@ function euNext() {
 }
 /* 컵 대회가 없던 예전 저장 파일에 컵 대회를 붙인다: 지난 일정은 전력대로 빠르게 치른다 */
 function addCups() {
-  const d = G.r < 38 ? roundDate(G.r) : yr("2027-05-31"); G.day = d; if (G.season === 1 && G.r >= 16) realCups(); else { let q = REALQ; if (G.season > 1) { const T = G.lg.slice().sort((a, b) => CLUBS[b].rep - CLUBS[a].rep); q = { CL: T.slice(0, 5), EL: T.slice(5, 7), CO: T.slice(7, 8) }; } newCups(q); }
+  const d = G.r < 38 ? roundDate(G.r) : yr("2027-05-31"); G.day = d; G.cal = 1; if (G.season === 1 && G.r >= 16) realCups(); else { let q = REALQ; if (G.season > 1) { const T = G.lg.slice().sort((a, b) => CLUBS[b].rep - CLUBS[a].rep); q = { CL: T.slice(0, 5), EL: T.slice(5, 7), CO: T.slice(7, 8) }; } newCups(q); }
   for (let k = 0; k < 60; k++) { const s = SLOTS.filter(s => !G.cp.done[s.id]).map(s => [s, slotDate(s, myTie(s))]).sort((a, b) => a[1] < b[1] ? -1 : 1)[0]; if (!s || s[1] >= d) break; playSlot(s[0], null, true); }
   mail("cup", "컵 대회가 추가됐습니다", `리그컵, FA컵, 유럽 대항전이 열립니다. 지난 일정의 결과는 전력에 맞춰 자동으로 채웠습니다. 대회 화면의 '컵 대회'에서 확인하세요.`);
 }
@@ -1246,7 +1263,7 @@ function unpack(g) {
   const P = {}; IDS.forEach(id => { const a = g.P[id], q = PL[id]; if (a && !Array.isArray(a)) { P[id] = a; return; } P[id] = a ? { c: CLUBS[a[0]] ? a[0] : q.c, o: num(a[1], q.o), pt: num(a[2], q.o), cd: num(a[3], 90), mo: num(a[4], 62), inj: num(a[5], 0), sus: num(a[6], 0), y: num(a[7], 0), ap: num(a[8], 0), g: num(a[9], 0), a: num(a[10], 0), rs: num(a[11], 0), fr: (a[12] || []).map(Number), st: num(a[13], 0), lst: num(a[14], 0), mv: num(a[15], 0), k: [num(a[16], 0), num(a[17], 0), num(a[18], 0)] } : fresh(q.c, q.o, q.o); });
   g.P = P; g.xs = xsClean(g.xs); g.stf = stClean(g.stf); const noSt = !g.stf; if (noSt) stInit(g.me, 1);      // 코치진이 없던 예전 저장은 전원 별 3개로 시작
   if (g.repot) { delete g.repot; IDS.forEach(id => { P[id].pt = Math.max(P[id].o, potOf(PL[id].o, age(id), hash(id))); }); }
-  g.inbox = (g.inbox || []).map(m => ({ ...m, d: /^\d{4}-\d\d-\d\d$/.test(m.d) ? m.d : "" })); g.tro = (g.tro || []).filter(x => CLUBS[x.c] && CN[x.k]).map(x => ({ s: num(x.s, 1), c: x.c, k: x.k })); if (!/^\d{4}-\d\d-\d\d$/.test(g.day)) g.day = ""; g.cp = cleanCp(g.cp || {}); if (!g.day || !cpOK(g.cp)) addCups(); const noSc = !(g.sc = scClean(g.sc)); if (noSc) { scInit(0); mail("info", "스카우트가 합류했습니다", "이적 탭의 스카우트에서 세계 8개 지역에 스카우트를 보낼 수 있습니다. 선수의 잠재력을 가리고 하는 방식도 그곳에서 켤 수 있습니다."); } if (noSt) mail("info", "코치진이 생겼습니다", "선수단 탭 위쪽의 스태프에서 코치 6명을 확인하고 바꿀 수 있습니다. 지금은 모두 별 3개(보통)입니다."); return g;
+  g.inbox = (g.inbox || []).map(m => ({ ...m, d: /^\d{4}-\d\d-\d\d$/.test(m.d) ? m.d : "" })); g.tro = (g.tro || []).filter(x => CLUBS[x.c] && CN[x.k]).map(x => ({ s: num(x.s, 1), c: x.c, k: x.k })); if (!/^\d{4}-\d\d-\d\d$/.test(g.day)) g.day = ""; g.cp = cleanCp(g.cp || {}); if (!g.day || !cpOK(g.cp)) addCups(); const noSc = !(g.sc = scClean(g.sc)); calFix(); if (noSc) { scInit(0); mail("info", "스카우트가 합류했습니다", "이적 탭의 스카우트에서 세계 8개 지역에 스카우트를 보낼 수 있습니다. 선수의 잠재력을 가리고 하는 방식도 그곳에서 켤 수 있습니다."); } if (noSt) mail("info", "코치진이 생겼습니다", "선수단 탭 위쪽의 스태프에서 코치 6명을 확인하고 바꿀 수 있습니다. 지금은 모두 별 3개(보통)입니다."); return g;
 }
 const jget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, jset = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 let slot = jget(KEY), liveS_ = jget(KEY + "_live");
@@ -1345,7 +1362,7 @@ const VIEW = {
   squad() {
     if (sub.sv === "st") return staffView();
     const s = squadOf(G.me), by = { pos: (a, b) => POS_ORD.indexOf(PL[a].pos[0]) - POS_ORD.indexOf(PL[b].pos[0]) || G.P[b].o - G.P[a].o, o: (a, b) => G.P[b].o - G.P[a].o, cd: (a, b) => G.P[a].cd - G.P[b].cd, rt: (a, b) => (G.P[b].ap ? G.P[b].rs / G.P[b].ap : 0) - (G.P[a].ap ? G.P[a].rs / G.P[a].ap : 0), ag: (a, b) => age(a) - age(b) }[sub.sq];
-    return `<div class="sec"><div class="chips eq">${[["pos", "포지션"], ["o", "능력"], ["cd", "피로"], ["rt", "평점"], ["ag", "나이"]].map(([k, t]) => `<button class="chip" data-a="sq" data-v="${k}" aria-pressed="${sub.sq === k}">${t}</button>`).join("")}</div><p class="mut sm" style="margin:10px 0 4px">선수 ${s.length}명 · 누르면 능력치, 면담, 선발 바꾸기가 나옵니다.</p></div><div class="cols">${s.sort(by).map(id => { const p = G.P[id], on = G.tac.xi.includes(id); return `<button class="li" data-a="pl" data-v="${id}">${posB(id)}<span style="flex:1"><b class="ell" style="display:block">${nm(id)}${on ? ` <span class="xs mut">선발</span>` : ""}</b><span class="xs mut">${age(id)}세 · ${bad(id) || `사기 ${mood(p.mo)} · 평점 ${rat(p)} · ${p.g}골 ${p.a}도움`}</span></span><span style="width:44px"><span class="xs mut">${Math.round(p.cd)}%</span><span class="bar" style="display:block"><i style="width:${p.cd}%;background:${cdCol(p.cd)}"></i></span></span><span class="ov">${Math.round(p.o)}</span></button>`; }).join("")}</div>`;
+    return `<div class="sec"><div class="chips eq">${[["pos", "포지션"], ["o", "능력"], ["cd", "피로"], ["rt", "평점"], ["ag", "나이"]].map(([k, t]) => `<button class="chip" data-a="sq" data-v="${k}" aria-pressed="${sub.sq === k}">${t}</button>`).join("")}</div><div class="row" style="margin:8px 0 4px;gap:12px"><p class="mut sm" style="flex:1">선수 ${s.length}명 · 누르면 능력치, 면담, 선발 바꾸기가 나옵니다.</p><button class="chip" data-a="cond" style="line-height:1.2;font-size:14px;padding:4px 12px">체력·사기·부상<br>한 번에 고치기</button></div></div><div class="cols">${s.sort(by).map(id => { const p = G.P[id], on = G.tac.xi.includes(id); return `<button class="li" data-a="pl" data-v="${id}">${posB(id)}<span style="flex:1"><b class="ell" style="display:block">${nm(id)}${on ? ` <span class="xs mut">선발</span>` : ""}</b><span class="xs mut">${age(id)}세 · ${bad(id) || `사기 ${mood(p.mo)} · 평점 ${rat(p)} · ${p.g}골 ${p.a}도움`}</span></span><span style="width:44px"><span class="xs mut">${Math.round(p.cd)}%</span><span class="bar" style="display:block"><i style="width:${p.cd}%;background:${cdCol(p.cd)}"></i></span></span><span class="ov">${Math.round(p.o)}</span></button>`; }).join("")}</div>`;
   },
   /* ---------- 전술 ---------- */
   tactics() {
@@ -1666,6 +1683,7 @@ VIEW.editor = () => {
   return `<div class="edh"><button data-a="edback" aria-label="뒤로">←</button><h1>선수 에디터</h1></div>
   <div class="sec"><p class="note">${G ? "지금 진행 중인 게임에 바로 반영됩니다." + (scOn() ? " 잠재력을 가린 게임이지만 여기에는 실제 값이 보입니다." : "") : `새로 시작하는 게임부터 적용됩니다.${slot ? " 진행 중인 게임은 이어하기로 들어간 뒤 홈 화면 오른쪽 위 ⋯ 메뉴에서 고치세요." : ""}`}</p>
   ${G ? `<div class="row" style="margin-top:12px"><span class="sm">${esc(CLUBS[G.me].s)} 이적 예산</span><span class="sp"></span><button class="chip" data-a="ebud" data-v="-10" aria-label="예산 내리기">－</button><b class="n" style="font-size:22px;min-width:70px;text-align:center">${money(G.bud)}</b><button class="chip" data-a="ebud" data-v="10" aria-label="예산 올리기">＋</button></div>` : ""}
+  ${G ? `<button class="b alt w" style="margin-top:12px" data-a="cond" data-v="${s.c || G.me}">${cn(s.c || G.me)} 체력·사기·부상 한 번에 고치기</button>` : ""}
   <div class="row" style="margin-top:12px"><input type="search" id="eq" placeholder="선수 이름 검색" value="${esc(s.q)}" autocomplete="off" style="flex:1.3"><select id="ec" aria-label="팀 고르기" style="flex:1"><option value="">모든 팀</option>${opt.map(c => `<option value="${c}" ${s.c === c ? "selected" : ""}>${esc(CLUBS[c].s)}</option>`).join("")}</select></div>
   <div class="chips eq" style="margin-top:8px">${[["ALL", "전체"], ["GK", "GK"], ["DF", "수비"], ["MF", "미드필더"], ["FW", "공격"]].map(([k, t]) => `<button class="chip" data-a="egrp" data-v="${k}" aria-pressed="${s.grp === k}">${t}</button>`).join("")}</div>
   <div class="chips eq" style="margin-top:8px">${[["o", "능력순"], ["pt", "잠재력순"], ["age", "어린 순"], ["e", `고친 선수${n ? " " + n : ""}`]].map(([k, t]) => `<button class="chip" data-a="esrt" data-v="${k}" aria-pressed="${s.srt === k}">${t}</button>`).join("")}</div></div>
@@ -1712,6 +1730,47 @@ document.addEventListener("input", e => {                            // 슬라�
 document.addEventListener("change", e => {
   const t = e.target; if (t.id === "ec") { edSub.c = t.value; edSub.lim = 40; redraw(); } else if (t.id === "etm") { const m = edMove(edId, t.value); if (m) toast(m); edKeep(); } else if (t.type === "range" && t.dataset.k) { edApply(t.dataset.k, +t.value); edKeep(); }
 });
+/* =====================================================================
+   선수단 몸 상태 한 번에 고치기 (체력, 사기, 부상·징계)
+   - 위쪽 목록에서 선수를 고르고, 아래 조절판에서 고른 선수를 한꺼번에 바꾼다
+   - 막대는 모두 같은 값으로, －＋ 단추는 각자 지금 값에서 5씩 바꾼다
+   ===================================================================== */
+let cx = { c: "", s: new Set(), un: [], from: "squad" };              // c 팀, s 고른 선수, un 되돌리기 기록, from 돌아갈 화면
+const cxAll = () => squadOf(cx.c).sort((a, b) => POS_ORD.indexOf(PL[a].pos[0]) - POS_ORD.indexOf(PL[b].pos[0]) || G.P[b].o - G.P[a].o), cxSel = () => squadOf(cx.c).filter(id => cx.s.has(id));
+const cxHurt = () => squadOf(cx.c).filter(id => G.P[id].inj || G.P[id].sus);
+const CXG = { all: () => squadOf(cx.c), xi: () => G.tac.xi.filter(Boolean), sub: () => squadOf(cx.c).filter(id => !G.tac.xi.includes(id)), bad: cxHurt };      // 묶음으로 고르기
+const cxIs = k => { const L = CXG[k](); return L.length > 0 && L.length === cxSel().length && L.every(id => cx.s.has(id)); };
+/* 고른 선수들의 지금 값: 모두 같으면 그 값, 다르면 평균 */
+function cxVal(k) { const L = cxSel().map(id => Math.round(G.P[id][k])); if (!L.length) return { v: 0, t: "-" }; const v = Math.round(sum(L) / L.length), same = L.every(x => x === L[0]); return { v, t: (same ? "" : "평균 ") + cxTxt(k, v) }; }
+const cxTxt = (k, v) => k === "cd" ? v + "%" : `${v} ${mood(v)}`;
+/* 바꾸기 전 상태를 적어 두고(되돌리기용) 실제로 바꾼다 */
+function cxDo(f, msg) {
+  const L = cxSel(); if (!L.length) return toast("먼저 선수를 고르세요."); const t = G.tac, was = { P: squadOf(cx.c).map(id => [id, G.P[id].cd, G.P[id].mo, G.P[id].inj, G.P[id].sus]), xi: [...t.xi], bench: [...t.bench], want: [...t.want] };
+  const n0 = squadOf(cx.c).filter(canPlay).length; L.forEach(id => f(G.P[id])); const ok = squadOf(cx.c).filter(canPlay);
+  if (ok.length < n0 && (ok.length < 14 || !ok.some(isGK))) { /* 부상자가 늘어나는 변경만 막는다 */ cxBack(was); return toast(ok.length < 14 ? "경기에 나설 수 있는 선수가 14명은 남아야 합니다." : "경기에 나설 수 있는 골키퍼가 1명은 남아야 합니다."); }
+  cx.un.push(was); if (cx.un.length > 20) cx.un.shift(); if (cx.c === G.me) fixXI(); edDone(); redraw(); if (msg) toast(msg(L.length));
+}
+function cxBack(w) { w.P.forEach(([id, cd, mo, inj, sus]) => { if (G.P[id]) Object.assign(G.P[id], { cd, mo, inj, sus }); }); Object.assign(G.tac, { xi: w.xi, bench: w.bench, want: w.want }); }
+const cxRow = (k, t, lo) => { const { v, t: x } = cxVal(k), off = cx.s.size ? "" : "disabled"; return `<div class="cxr"><span><b>${t}</b><em id="cx_${k}">${x}</em></span><button class="chip" data-a="cxs" data-k="${k}" data-v="-5" aria-label="${t} 5 내리기" ${off}>－</button><input type="range" data-cx="${k}" min="${lo}" max="100" value="${v}" aria-label="${t}" ${off}><button class="chip" data-a="cxs" data-k="${k}" data-v="5" aria-label="${t} 5 올리기" ${off}>＋</button></div>`; };
+VIEW.cond = () => {
+  const L = cxAll(), n = cxSel().length, mine = cx.c === G.me, h = cxHurt().length, off = n ? "" : "disabled";
+  return `<div class="edh"><button data-a="cxback" aria-label="뒤로">←</button><h1 class="ell" style="flex:1">${mine ? "" : cn(cx.c) + " "}체력·사기·부상</h1></div>
+  <div class="sec"><button class="b w" data-a="cxbest" ${off}>${n === L.length ? "선수단 전체" : `고른 ${n}명`} 최상으로 만들기</button><p class="xs mut" style="margin:6px 0 10px;text-align:center">체력 100%, 사기 최고, 부상과 징계 없음</p>
+  <div class="chips eq">${[["all", "전체"], ...(mine ? [["xi", "선발"], ["sub", "나머지"]] : []), ["bad", `부상·징계 ${h}`]].map(([k, t]) => `<button class="chip" data-a="cxg" data-v="${k}" aria-pressed="${cxIs(k)}" ${k === "bad" ? `style="flex:1.45"${h ? "" : " disabled"}` : ""}>${t}</button>`).join("")}</div></div>
+  <div class="cols" style="margin-top:8px">${L.map(id => { const p = G.P[id], on = cx.s.has(id), r = Math.round(p.cd); return `<button class="li cxl" data-a="cxt" data-v="${id}" role="checkbox" aria-checked="${on}"><i class="ck">${on ? "✓" : ""}</i>${posB(id)}<span style="flex:1;min-width:0"><b class="ell" style="display:block">${nm(id)}${mine && G.tac.xi.includes(id) ? ` <span class="xs mut">선발</span>` : ""}</b><span class="xs mut">사기 ${mood(p.mo)}${bad(id) ? " · " + bad(id) : ""}</span></span><span style="width:52px"><span class="xs mut">${r}%</span><span class="bar" style="display:block"><i style="width:${r}%;background:${cdCol(r)}"></i></span></span></button>`; }).join("")}</div>
+  <div class="foot cxf"><div class="row"><b class="sm">${n ? n + "명 선택" : "선수를 고르세요"}</b><span class="sp"></span><button class="chip" data-a="cxundo" ${cx.un.length ? "" : "disabled"}>되돌리기</button></div>
+  ${cxRow("cd", "체력", 0)}${cxRow("mo", "사기", 5)}<div class="cxi"><b>부상</b>${[[0, "없음"], [7, "1주"], [14, "2주"], [28, "4주"], [84, "12주"]].map(([v, t]) => `<button class="chip" data-a="cxinj" data-v="${v}" ${off}>${t}</button>`).join("")}</div></div>`;
+};
+const CXACT = {
+  cond(v) { const c = CLUBS[v] ? v : G.me; closeS(); cx = { c, s: new Set(squadOf(c)), un: [], from: scr === "editor" ? "editor" : "squad" }; go("cond"); }, cxback() { cx.un = []; go(cx.from); },
+  cxg(v) { cx.s = new Set(CXG[v]()); redraw(); }, cxt(v) { cx.s.has(v) ? cx.s.delete(v) : cx.s.add(v); redraw(); },
+  cxs(v, e) { const k = e.dataset.k, lo = k === "mo" ? 5 : 0; cxDo(p => { p[k] = clamp(Math.round(p[k]) + +v, lo, 100); }); },
+  cxinj(v) { const d = +v; cxDo(p => { p.inj = d; if (!d) p.sus = 0; }, n => d ? `${n}명을 ${injT(d)} 부상으로 바꿨습니다.` : `${n}명의 부상과 징계를 없앴습니다.`); },
+  cxbest() { cxDo(p => { p.cd = 100; p.mo = 100; p.inj = 0; p.sus = 0; }, n => `${n}명을 최상의 상태로 만들었습니다.`); },
+  cxundo() { const w = cx.un.pop(); if (!w) return; cxBack(w); if (cx.c === G.me) fixXI(); edDone(); redraw(); toast("바로 전 상태로 되돌렸습니다."); }
+};
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.cx; if (k) $("#cx_" + k).textContent = cxTxt(k, +e.target.value); });
+document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.cx; if (k) { const v = +e.target.value; cxDo(p => { p[k] = v; }); } });
 /* =====================================================================
    스태프 화면: 선수단 탭 > 스태프, 고용 창, 경기 준비와 하프타임의 추천
    ===================================================================== */
@@ -2011,7 +2070,7 @@ function finish() {
 /* ---------- 버튼을 눌렀을 때 할 일 ---------- */
 const liveS = () => L.M.s[L.M.my];
 const ACT = {
-  ...EDACT, ...CUPACT, ...UXACT, ...STACT, ...SCACT,
+  ...EDACT, ...CXACT, ...CUPACT, ...UXACT, ...STACT, ...SCACT,
   close() { if (edDirty) { edDirty = false; redraw(); } if (backS()) return; closeS(); if (scr === "live" && L) { const P = L.bp; if (P && P.on.some((id, i) => id !== liveS().on[i])) toast("바꾼 내용을 적용하지 않고 닫았습니다."); L.bp = null; resumeLive(); } },
   go(v) { const same = v === scr; go(v, same ? 0 : posY[v]); }, mode(v) { mode = v; const y = mn.scrollTop; draw(); mn.scrollTop = y; },
   resume() { unpack(slot.G); setBase(); fixXI(); theme(G.me); if (!liveOK()) { roll(); fixXI(); BACK = []; } else { const l = liveS_, M = l.M; M.dirty = true; L = { M, sp: l.sp || 1, ev: [], acc: 0, sc: [M.s[0].g, M.s[1].g], k: kits(M.h, M.a), cool: l.cool || 0, ht: l.ht, back: 1, pause: !l.ht }; [M.h, M.a].forEach(c => { if (XT(c)) vFresh(c); }); vFill(M); last_ = M.cup ? nextFix() : null; if (M.done) { L.done = true; return finish(); } return go("live"); } save(); go(sacked() ? "sack" : seasonOver() ? "end" : "home"); },
